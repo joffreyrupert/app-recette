@@ -1,0 +1,37 @@
+// Placard de l'app, à garder cohérent avec placard.md.
+// id (ne jamais le changer), n nom, g rayon, st statut : ok, low (bientôt fini), out (à racheter), ? (à vérifier).
+// m : motif cherché dans les ingrédients des recettes. d : date de vérification ; un réglage plus récent fait dans l'app est gardé.
+window.PLACARD = [
+{"id": "huile-olive", "n": "Huile d’olive", "g": "Huiles et vinaigres", "st": "ok", "m": "huile d’olive", "d": "2026-12-11"},
+{"id": "huile-vegetale", "n": "Huile végétale", "g": "Huiles et vinaigres", "st": "ok", "m": "huile végétale", "d": "2026-12-11"},
+{"id": "huile-sesame", "n": "Huile de sésame", "g": "Huiles et vinaigres", "st": "ok", "m": "huile de sésame", "d": "2026-12-11"},
+{"id": "vinaigre", "n": "Vinaigre", "g": "Huiles et vinaigres", "st": "?", "m": "vinaigre(?! de riz)", "d": "2026-12-11"},
+{"id": "vinaigre-riz", "n": "Vinaigre de riz", "g": "Huiles et vinaigres", "st": "ok", "m": "vinaigre de riz", "d": "2026-12-11"},
+{"id": "cumin", "n": "Cumin", "g": "Épices et herbes", "st": "ok", "m": "cumin", "d": "2026-12-11"},
+{"id": "paprika-fume", "n": "Paprika fumé", "g": "Épices et herbes", "st": "ok", "m": "paprika", "d": "2026-12-11"},
+{"id": "piment", "n": "Piment en poudre", "g": "Épices et herbes", "st": "?", "m": "piment en poudre", "d": "2026-12-11"},
+{"id": "origan", "n": "Origan", "g": "Épices et herbes", "st": "ok", "m": "origan", "d": "2026-12-11"},
+{"id": "curry", "n": "Curry en poudre", "g": "Épices et herbes", "st": "ok", "m": "curry en poudre", "d": "2026-12-11"},
+{"id": "curcuma", "n": "Curcuma", "g": "Épices et herbes", "st": "ok", "m": "curcuma", "d": "2026-12-11"},
+{"id": "garam-masala", "n": "Garam masala", "g": "Épices et herbes", "st": "?", "m": "garam masala", "d": "2026-12-11"},
+{"id": "sesame", "n": "Graines de sésame", "g": "Épices et herbes", "st": "ok", "m": "graines de sésame", "d": "2026-12-11"},
+{"id": "oignon-poudre", "n": "Oignon en poudre", "g": "Épices et herbes", "st": "out", "m": "oignon en poudre", "d": "2026-12-11"},
+{"id": "sel", "n": "Sel", "g": "Bases", "st": "ok", "m": "(^|gros )sel", "d": "2026-12-11"},
+{"id": "poivre", "n": "Poivre", "g": "Bases", "st": "ok", "m": "poivre", "d": "2026-12-11"},
+{"id": "sucre", "n": "Sucre", "g": "Bases", "st": "ok", "m": "sucre", "d": "2026-12-11"},
+{"id": "farine", "n": "Farine", "g": "Bases", "st": "?", "m": "farine", "d": "2026-12-11"},
+{"id": "riz-thai", "n": "Riz thaï", "g": "Bases", "st": "ok", "m": "riz thaï", "d": "2026-12-11"},
+{"id": "riz-basmati", "n": "Riz basmati", "g": "Bases", "st": "ok", "m": "riz basmati", "d": "2026-12-11"},
+{"id": "bouillon-volaille", "n": "Bouillon de volaille", "g": "Bases", "st": "ok", "m": "bouillon de volaille", "d": "2026-12-11"},
+{"id": "bouillon-boeuf", "n": "Bouillon de bœuf", "g": "Bases", "st": "ok", "m": "bouillon de bœuf", "d": "2026-12-11"},
+{"id": "concentre-tomate", "n": "Concentré de tomate", "g": "Bases", "st": "ok", "m": "concentré de tomate", "d": "2026-12-11"},
+{"id": "ail", "n": "Ail haché", "g": "Bases", "st": "ok", "m": "d’ail", "d": "2026-12-11"},
+{"id": "oignons", "n": "Oignons jaunes", "g": "Bases", "st": "ok", "m": "oignons? jaune", "d": "2026-12-11"},
+{"id": "moutarde", "n": "Moutarde", "g": "Sauces", "st": "?", "m": "moutarde", "d": "2026-12-11"},
+{"id": "soja", "n": "Sauce soja", "g": "Sauces", "st": "ok", "m": "sauce soja(?! dark)", "d": "2026-12-11"},
+{"id": "soja-dark", "n": "Sauce soja dark", "g": "Épicerie asiatique", "st": "?", "m": "soja dark", "d": "2026-12-11"},
+{"id": "gochujang", "n": "Gochujang", "g": "Épicerie asiatique", "st": "?", "m": "gochujang", "d": "2026-12-11"},
+{"id": "gochugaru", "n": "Gochugaru", "g": "Épicerie asiatique", "st": "?", "m": "gochugaru", "d": "2026-12-11"},
+{"id": "miso", "n": "Miso blanc", "g": "Épicerie asiatique", "st": "?", "m": "miso", "d": "2026-12-11"},
+{"id": "msg", "n": "MSG", "g": "Épicerie asiatique", "st": "?", "m": "msg", "d": "2026-12-11"}
+];

@@ -1,1 +1,19 @@
-# app-recette
+# Mes recettes pas à pas
+
+App de cuisine guidée (6 recettes pour 4 personnes, minuteurs, placard).
+
+**En ligne :** https://joffreyrupert.github.io/app-recette/
+
+Sur le téléphone, ouvre le lien puis « Ajouter à l'écran d'accueil » : l'app s'ouvre en plein écran
+et marche aussi hors ligne.
+
+## Fichiers
+
+- `index.html` : l'app
+- `recettes.js` : les recettes et le menu de la semaine
+- `placard.js` : les produits du placard
+- `sw.js`, `manifest.webmanifest`, `icon-*.png` : installation sur téléphone et mode hors ligne
+
+Chaque push sur `main` republie le site (workflow `.github/workflows/pages.yml`).
+La progression, les cases cochées et le placard sont gardés dans le navigateur (localStorage).
+Après une modification, recharge la page deux fois pour voir la nouvelle version.
