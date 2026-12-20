@@ -14,6 +14,6 @@ et marche aussi hors ligne.
 - `placard.js` : les produits du placard
 - `sw.js`, `manifest.webmanifest`, `icon-*.png` : installation sur téléphone et mode hors ligne
 
-Chaque push sur `main` republie le site (workflow `.github/workflows/pages.yml`).
+Chaque push sur `main` republie le site (GitHub Pages, « Deploy from a branch » sur `main`).
 La progression, les cases cochées et le placard sont gardés dans le navigateur (localStorage).
 Après une modification, recharge la page deux fois pour voir la nouvelle version.
