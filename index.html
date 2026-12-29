@@ -190,10 +190,11 @@ const dish=([a,b])=>`<svg class="dish" viewBox="0 0 46 46" aria-hidden="true"><c
 const note=id=>s.notes?.[id]?.n||0;
 const bought=()=>(s.buy??={})[WK.debut]??={},extras=()=>(s.bx??={})[WK.debut]??=[];
 const PL=['boîte','bouquet','tête','tige','boule','pot','morceau'];
-const qte=e=>{let n=e.n,u=e.u;if(u==='g'&&n>=1000){n/=1000;u='kg'}if(u==='cl'&&n>=100){n/=100;u='L'}
+const qte=e=>{if(!e.n)return e.pr||'';let n=e.n,u=e.u;if(u==='g'&&n>=1000){n/=1000;u='kg'}if(u==='cl'&&n>=100){n/=100;u='L'}
  return String(Math.round(n*100)/100).replace('.',',')+(u?' '+(n>1&&PL.includes(u)?u+'s':u):'')+(e.pr?` (${e.pr})`:'')};
 function shopList(){const rs=todo(),m=new Map();
- for(const r of rs)for(const [ray,nom,n,u='',pr] of window.COURSES?.[r.id]||[]){const k=ray+'|'+nom+'|'+u,e=m.get(k)||{k,ray,nom,u,n:0,pr,rec:[]};e.n+=n;e.rec.push(r.name);m.set(k,e)}
+ for(const r of rs)for(const [ray,nom,n,u='',pr] of window.COURSES?.[r.id]||[]){const k=ray+'|'+nom+'|'+u,e=m.get(k)||{k,ray,nom,u,n:0,pr,rec:[]};e.n+=n||0;e.rec.push(r.name);m.set(k,e)}
+ for(const [ray,nom,n,u='',pr] of window.EN_PLUS?.[WK.debut]||[]){const k=ray+'|'+nom+'|'+u,e=m.get(k)||{k,ray,nom,u,n:0,pr,rec:[]};e.n+=n||0;if(!e.pr)e.pr=pr;m.set(k,e)}
  const list=[...m.values()].sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));for(const e of list)if(!e.u)e.n=Math.ceil(e.n);
  const need=items().filter(x=>rs.some(r=>uses(x,r)));
  return{rs,list,out:need.filter(x=>stat(x)==='out'||stat(x)==='low'),unk:need.filter(x=>stat(x)==='?')}}

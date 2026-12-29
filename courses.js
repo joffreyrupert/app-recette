@@ -1,8 +1,8 @@
 // Liste de courses : ce qu'il faut acheter pour chaque recette, hors placard (épices, huiles, riz, ail, oignons…).
 // [rayon, produit, quantité, unité, précision]. Les mêmes produits de plusieurs recettes s'additionnent.
 // Les rayons suivent l'ordre d'un passage en magasin.
-window.RAYONS = ['Fruits et légumes','Boucherie et volaille','Crèmerie, œufs et fromages','Frais et charcuterie','Épicerie','Épicerie du monde','Surgelés'];
-const FL = 'Fruits et légumes', BO = 'Boucherie et volaille', CR = 'Crèmerie, œufs et fromages', FR = 'Frais et charcuterie', EP = 'Épicerie', MO = 'Épicerie du monde', SU = 'Surgelés';
+window.RAYONS = ['Fruits et légumes','Boulangerie','Boucherie et volaille','Crèmerie, œufs et fromages','Frais et charcuterie','Épicerie','Épicerie du monde','Épicerie sucrée et petit-déjeuner','Boissons','Entretien','Surgelés'];
+const FL = 'Fruits et légumes', BO = 'Boucherie et volaille', CR = 'Crèmerie, œufs et fromages', FR = 'Frais et charcuterie', EP = 'Épicerie', MO = 'Épicerie du monde', SU = 'Surgelés', BL = 'Boulangerie', SC = 'Épicerie sucrée et petit-déjeuner', BS = 'Boissons', EN = 'Entretien';
 window.COURSES = {
  quesadillas:[[FL,'Poivron rouge',1],[FL,'Laitue',1],[FL,'Tomates cerises',250,'g'],[FL,'Avocats',2],[FL,'Citron vert',1],[FL,'Coriandre',1,'bouquet'],
   [BO,'Bœuf haché',500,'g'],[CR,'Cheddar râpé',200,'g'],[CR,'Crème fraîche',20,'cl'],[EP,'Maïs en boîte',1,'boîte','285 g'],[MO,'Tortillas de blé',8,'','25 cm']],
@@ -16,8 +16,16 @@ window.COURSES = {
  chili:[[FL,'Poivron rouge',1],[FL,'Coriandre',1,'bouquet'],[BO,'Bœuf haché',700,'g'],[CR,'Crème fraîche',20,'cl'],[EP,'Pulpe de tomate',2,'boîte','400 g'],[EP,'Haricots rouges',1,'boîte']],
  bibimbap:[[FL,'Carottes',2],[FL,'Courgette',1],[FL,'Champignons',200,'g'],[FL,'Pousses de haricot mungo',180,'g'],[FL,'Oignons verts',4],
   [BO,'Rumsteak',480,'g'],[CR,'Œufs',4],[MO,'Kimchi',1,'pot','si tu en veux'],[SU,'Épinards',200,'g']],
- udon:[[FL,'Concombre',1],[FL,'Coriandre',1,'bouquet'],[FL,'Oignons verts',8],[BO,'Poulet haché',800,'g'],[EP,'Beurre de cacahuète',80,'g'],[MO,'Nouilles udon',400,'g']],
+ udon:[[FL,'Concombre',1],[FL,'Coriandre',1,'bouquet'],[FL,'Oignons verts',8],[BO,'Poulet haché',800,'g'],[SC,'Beurre de cacahuète',80,'g'],[MO,'Nouilles udon',400,'g']],
  curry:[[FL,'Gingembre frais',1,'morceau','3 cm'],[FL,'Citron vert',1],[FL,'Coriandre',1,'bouquet'],[EP,'Pois chiches',1,'boîte','530 g'],[EP,'Lait de coco',40,'cl'],[EP,'Pulpe de tomate',1,'boîte','400 g'],[SU,'Épinards',200,'g']],
  orzotto:[[FL,'Poivron rouge',1],[FR,'Chorizo',150,'g'],[CR,'Parmesan râpé',60,'g'],[EP,'Risoni',400,'g'],[SU,'Épinards',200,'g']],
  pesto:[[FL,'Basilic',3,'bouquet'],[FL,'Tomates cerises',200,'g'],[CR,'Parmesan râpé',60,'g'],[EP,'Pignons de pin',40,'g'],[EP,'Pâtes',500,'g']]
+};
+
+// Produits en plus des recettes, pour une semaine donnée (clé : date de début de window.SEMAINE).
+// [rayon, produit, quantité, unité, précision] ; sans quantité, la ligne n'en affiche pas.
+window.EN_PLUS = {
+ '2026-12-29':[[BL,'Pain'],[CR,'Lait sans lactose'],[CR,'Cancoillotte nature'],[CR,'Desserts',null,'','au choix'],
+  [SC,'Flocons d’avoine'],[SC,'Graines de chia'],[SC,'Pépites de chocolat'],[SC,'Beurre de cacahuète'],[SC,'Céréales',null,'','type Kellogg’s'],
+  [BS,'Celsius'],[BS,'Coca'],[EN,'Lessive'],[EN,'Assouplissant']]
 };
