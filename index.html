@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--alert:light-dark(#b8261b,#ff6a4d);--bg:light-dark(#fff,#1f0a09);--ink:light-dark(#2b0d0b,#ffe9e2);--red:light-dark(#b8261b,#8f1d15);--soft:light-dark(#fbe3dd,#3a1512);--sun:#ffc93c;--deep:#3d0f0c}
+:root{color-scheme:light dark;--star:light-dark(#9a5f0a,#ffc93c);--alert:light-dark(#b8261b,#ff6a4d);--bg:light-dark(#fff,#1f0a09);--ink:light-dark(#2b0d0b,#ffe9e2);--red:light-dark(#b8261b,#8f1d15);--soft:light-dark(#fbe3dd,#3a1512);--sun:#ffc93c;--deep:#3d0f0c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -78,7 +78,18 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
 .it button{min-height:44px;min-width:128px;padding:0 12px;font-size:15px}
 .it span{flex:1}.it .del{min-width:0;background:none}.it .out{background:var(--red);color:#fff}.it .low{background:var(--sun);color:var(--deep)}.it .unk{background:none;box-shadow:inset 0 0 0 2px var(--soft)}
 #addf{display:flex;gap:10px;margin-top:24px}#addf input{flex:1;font:16px Figtree,system-ui,sans-serif;min-height:52px;padding:0 14px;border:2px solid var(--soft);border-radius:14px;background:var(--bg);color:var(--ink)}
-#need{margin-top:20px}#need p+p{margin-top:6px}
+#need{margin-top:20px}
+.stars{font-style:normal;color:var(--star);letter-spacing:2px;font-size:17px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:22px;border-bottom:4px solid var(--red);scrollbar-width:none}
+.tabs button{flex:none;border-radius:14px 14px 0 0;min-height:48px;padding:0 16px;font-size:16px}
+.tabs [aria-selected=true]{background:var(--red);color:#fff}
+.tabs small{font-weight:400;margin-left:6px}
+.rate{display:flex;gap:4px;margin-top:8px}.rate button{min-height:52px;min-width:52px;padding:0;font-size:34px;line-height:1;background:none;color:var(--star)}
+.hrate{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-bottom:14px;border-bottom:1px solid var(--soft)}.hrate .rate{margin:0}.hrate .rate button{min-width:44px;min-height:48px;font-size:30px}
+#rate .rate button{color:var(--sun);font-size:52px;min-width:58px;min-height:64px}
+#later{margin-top:26px}
+#rate{min-height:100%;display:flex;flex-direction:column}#rate .hero{flex:1}
+#libl .cooked strong,#libl .cooked .dish{opacity:1}#need p+p{margin-top:6px}
 </style>
 </head>
 <body>
@@ -86,6 +97,13 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
   <header class="hero"><div class="wrap"><h1>Mes recettes pas à pas</h1><div class="hrow"><div><p>Toutes pour 4 personnes</p><small id="mat"></small></div><div class="pot" id="lpot"></div></div></div></header>
   <div class="wrap"><button class="wide" id="topant" style="margin-top:20px"></button></div>
   <div class="wrap" id="all"></div>
+</main>
+<main id="lib" hidden>
+  <header class="hero" style="padding-bottom:22px"><div class="wrap"><button id="lback" class="plain">← Le menu de la semaine</button><h1>Ma bibliothèque</h1><p>Toutes tes recettes, rangées par cuisine. Les mieux notées en premier.</p></div></header>
+  <div class="wrap"><div class="tabs" id="tabs" role="tablist"></div><div id="libl" style="padding-bottom:32px"></div></div>
+</main>
+<main id="rate" hidden>
+  <header class="hero" style="padding-bottom:40px"><div class="wrap"><p id="rname"></p><h1>C’était bon ?</h1><p>Note-la pour la retrouver dans ta bibliothèque.</p><div class="rate" id="rstars"></div><button class="plain" id="later">Plus tard</button></div></header>
 </main>
 <main id="pantry" hidden>
   <header class="hero" style="padding-bottom:22px"><div class="wrap"><button id="pback" class="plain">← Toutes les recettes</button><h1>Mon placard</h1><p>Appuie sur l’état d’un produit pour le changer.</p></div></header>
@@ -95,7 +113,7 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
 <main id="home" hidden>
   <header class="hero"><div class="wrap"><button id="back" class="plain">← Toutes les recettes</button><h1 id="name"></h1><div class="hrow"><div><p id="sub"></p><p id="eta"></p></div><div class="pot" id="rpot"></div></div></div></header>
   <div class="warn" id="warn"><p class="wrap"></p></div>
-  <div class="wrap"><div id="need"></div><div id="ing"></div><button id="mark"></button><button class="wide" id="menu"></button><div class="foot"><button class="go" id="start"></button></div></div>
+  <div class="wrap"><div class="hrate"><b>Ta note</b><div class="rate" id="hstars"></div></div><div id="need"></div><div id="ing"></div><button id="mark"></button><button class="wide" id="menu"></button><div class="foot"><button class="go" id="start"></button></div></div>
 </main>
 <main id="cook" hidden>
   <div class="top">
@@ -148,28 +166,38 @@ async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch
 const BEANS=[[120,92,-18],[163,104,14],[246,103,-12],[288,90,20],[160,80,0],[205,92,8]];
 const pot=([a,b])=>`<svg viewBox="0 0 400 210" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"><path d="M150 62c-14-16 12-24 0-44"/><path d="M200 56c-14-18 12-26 0-48"/><path d="M250 62c-14-16 12-24 0-44"/></g><path d="M62 118H22a10 10 0 0 0 0 22h40M338 118h40a10 10 0 0 1 0 22h-40" fill="#260807"/><path d="M58 92h284v118H58z" fill="#3d0f0c"/><path d="M286 92h56v118h-56z" fill="#260807"/><path d="M74 108h12v102H74z" fill="#6d2a22"/><ellipse cx="200" cy="92" rx="146" ry="30" fill="#6d2a22"/><ellipse cx="200" cy="93" rx="132" ry="23" fill="${a}"/>${BEANS.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="${b}" transform="rotate(${r} ${x} ${y})"/>`).join('')}<g fill="#3f8f3a"><path d="M222 84c-10-12 6-18 8-6 4-12 20-6 8 6z"/><path d="M262 82c-8-9 4-14 6-5 3-9 15-4 6 5z"/></g></svg>`;
 const dish=([a,b])=>`<svg class="dish" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="${a}" stroke="#6d2a22" stroke-width="3"/><ellipse cx="16" cy="18" rx="5" ry="2.6" fill="${b}" transform="rotate(-20 16 18)"/><ellipse cx="29" cy="20" rx="5" ry="2.6" fill="${b}" transform="rotate(15 29 20)"/><ellipse cx="22" cy="30" rx="5" ry="2.6" fill="${b}"/></svg>`;
+const note=id=>s.notes?.[id]?.n||0;
+const starTxt=n=>n?`<em class="stars" aria-label="Notée ${n} sur 5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</em>`:'';
+const starBtns=n=>[1,2,3,4,5].map(k=>`<button data-n="${k}" aria-label="${k} sur 5" aria-pressed="${k<=n}">${k<=n?'★':'☆'}</button>`).join('');
+const card=r=>{const p=s.per[r.id],on=p&&(p.i||Object.keys(p.tm).length);return `<button class="rec${done(r.id)?' cooked':''}" data-r="${r.id}">${dish(r.col)}<div><strong>${r.name}</strong>${starTxt(note(r.id))}<span>${on?`En cours, étape ${p.i+1} sur ${r.steps.length}`:`${dureeTxt(plan(r))}. ${r.sub}`}</span></div></button>`};
+const setNote=(id,n)=>{(s.notes??={})[id]={n,t:Date.now()};save()};
 $('mat').textContent=window.MATERIEL;
 $('lpot').innerHTML=pot(RECIPES[0].col);
 
 // Le geste ou bouton « retour » du téléphone remonte d'un écran (cuisine → ingrédients → liste) au lieu de fermer l'app.
-const PARENT={cook:'home',home:'list',pantry:'list'};
+const PARENT={cook:'home',home:'list',pantry:'list',lib:'list',rate:'list'};
 const guard=()=>{if(s.view!=='list'&&!history.state?.g)history.pushState({g:1},'')};
 function show(v){s.view=v;save();draw();scrollTo(0,0);if(v==='list'&&history.state?.g)history.back();else guard()}
 addEventListener('popstate',()=>{if(s.view==='list')return;s.view=PARENT[s.view];save();draw();scrollTo(0,0);guard()});
 function draw(){
- for(const v of ['list','home','cook','pantry'])$(v).hidden=s.view!==v;
+ for(const v of ['list','home','cook','pantry','lib','rate'])$(v).hidden=s.view!==v;
+ if(s.view==='rate'){const r=R(s.rateFor)||rec();$('rname').textContent=r.name;$('rstars').innerHTML=starBtns(note(r.id));return}
+ if(s.view==='lib'){const cus=[...new Set(RECIPES.map(r=>r.cu||'Autres'))].sort((a,b)=>a.localeCompare(b,'fr')),tab=cus.includes(s.tab)?s.tab:'Toutes';
+  $('tabs').innerHTML=['Toutes',...cus].map(c=>`<button role="tab" aria-selected="${c===tab}" data-t="${esc(c)}">${esc(c)}<small>${c==='Toutes'?RECIPES.length:RECIPES.filter(r=>(r.cu||'Autres')===c).length}</small></button>`).join('');
+  const l=RECIPES.filter(r=>tab==='Toutes'||(r.cu||'Autres')===tab).sort((a,b)=>(note(b.id)-note(a.id))||a.name.localeCompare(b.name,'fr'));
+  $('libl').innerHTML=l.map(card).join('');return}
  if(s.view==='pantry'){const L=lists(),g={};for(const x of items())(g[x.g]??=[]).push(x);
   $('buy').innerHTML=line('À racheter',L.out)+line('Bientôt fini',L.low)+line('À vérifier pour le menu',L.unk)||'<p>Rien à racheter pour le menu.</p>';$('buy').style.paddingTop='20px';
   const row=x=>{const t=ST[stat(x)];return `<div class="it"><span>${esc(x.n)}</span>${x.id[0]==='x'&&s.extra?.includes(x)?`<button class="del" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.n)}">Suppr.</button>`:''}<button class="${t[1]}" data-p="${esc(x.id)}">${t[0]}</button></div>`};
   $('plist').innerHTML=Object.entries(g).map(([h,l])=>{const ok=l.filter(x=>stat(x)==='ok'),ko=l.filter(x=>stat(x)!=='ok'),o=OPEN.has(h);
    return `<h3>${esc(h)}</h3>`+ko.map(row).join('')+(ok.length?(o?ok.map(row).join(''):'')+`<button class="more" data-g="${esc(h)}" aria-expanded="${o}">${o?'Replier les produits en stock':`Voir les ${ok.length} en stock`}</button>`:'')}).join('');return}
- if(s.view==='list'){const L=lists(),c=L.out.length+L.low.length+L.unk.length;$('topant').innerHTML='Mon placard'+(c?`<b>${c} à voir</b>`:'');const card=r=>{const p=s.per[r.id],on=p&&(p.i||Object.keys(p.tm).length);return `<button class="rec${done(r.id)?' cooked':''}" data-r="${r.id}">${dish(r.col)}<div><strong>${r.name}</strong><span>${on?`En cours, étape ${p.i+1} sur ${r.steps.length}`:`${dureeTxt(plan(r))}. ${r.sub}`}</span></div></button>`};
+ if(s.view==='list'){const L=lists(),c=L.out.length+L.low.length+L.unk.length;$('topant').innerHTML='Mon placard'+(c?`<b>${c} à voir</b>`:'');
   const wk=menu(),sec=(h,l)=>l.length?`<h2>${h}</h2>`+l.map(card).join(''):'';
-  $('all').innerHTML=sec('Au menu cette semaine',wk.filter(r=>!done(r.id)))+sec('Déjà cuisinées',wk.filter(r=>done(r.id)))+sec('Autres recettes',RECIPES.filter(r=>!wk.includes(r)));return}
+  $('all').innerHTML=sec('Au menu cette semaine',wk.filter(r=>!done(r.id)))+sec('Déjà cuisinées',wk.filter(r=>done(r.id)))+`<h2>Ma bibliothèque</h2><button class="wide" id="tolib">Voir les ${RECIPES.length} recettes rangées par cuisine</button>`;return}
  const r=rec(),m=me();
  if(s.view==='home'){
   $('name').textContent=r.name;$('sub').textContent='Pour 4 personnes. '+r.sub+'.';const n=plan(r,m.i);$('eta').textContent=`Environ ${dureeTxt(n)}${m.i?' restantes':''}. À table vers ${heure(n)} si tu t’y mets maintenant.`;$('mark').textContent=done(r.id)?'Remettre au menu':'Marquer comme cuisinée';const inM=menu().includes(r);$('mark').hidden=!inM;$('menu').textContent=inM?'Retirer du menu de la semaine':'Ajouter au menu de la semaine';
-  const nd=items().filter(x=>uses(x,r)),by=k=>nd.filter(x=>stat(x)===k);$('need').innerHTML=line('À racheter',by('out'))+line('Bientôt fini',by('low'))+line('À vérifier dans ton placard',by('?'))||'<p><b>Placard :</b> tout est en stock.</p>';$('rpot').innerHTML=pot(r.col);
+  const nd=items().filter(x=>uses(x,r)),by=k=>nd.filter(x=>stat(x)===k);$('need').innerHTML=line('À racheter',by('out'))+line('Bientôt fini',by('low'))+line('À vérifier dans ton placard',by('?'))||'<p><b>Placard :</b> tout est en stock.</p>';$('rpot').innerHTML=pot(r.col);$('hstars').innerHTML=starBtns(note(r.id));
   $('warn').hidden=!r.warn;$('warn').firstElementChild.textContent=r.warn||'';
   $('ing').innerHTML=Object.entries(r.ing).map(([h,l],a)=>`<h3>${h}</h3>`+l.map((x,b)=>`<label><input type="checkbox" id="c${a}-${b}"${m.ck[`c${a}-${b}`]?' checked':''}><span>${x}</span></label>`).join('')).join('');
   $('start').textContent=m.i||Object.keys(m.tm).length?`Reprendre à l’étape ${m.i+1}`:'Commencer à cuisiner';return}
@@ -204,14 +232,18 @@ function tick(){
  if($('msg').textContent!==g)$('msg').textContent=g;
  const z=Date.now()-armed<3000?'Appuie encore pour remettre à zéro':'Remettre à zéro';$('reset').hidden=!t;if($('reset').textContent!==z)$('reset').textContent=z;
 }
-function next(){const m=me();if(m.tm[m.i]?.done)delete m.tm[m.i];if(m.back>m.i){m.i=m.back;delete m.back;show('cook')}else if(m.i<rec().steps.length-1){delete m.back;m.i++;show('cook')}else{setDone(s.r,1);s.per[s.r]=blank(s.r);show('list')}}
-$('all').onclick=e=>{const b=e.target.closest('button');if(b){s.r=b.dataset.r;show('home')}};
+function next(){const m=me();if(m.tm[m.i]?.done)delete m.tm[m.i];if(m.back>m.i){m.i=m.back;delete m.back;show('cook')}else if(m.i<rec().steps.length-1){delete m.back;m.i++;show('cook')}else{setDone(s.r,1);s.per[s.r]=blank(s.r);s.rateFor=s.r;show('rate')}}
+$('all').onclick=$('libl').onclick=e=>{const b=e.target.closest('button');if(b?.id==='tolib')return show('lib');if(b?.dataset.r){s.r=b.dataset.r;show('home')}};
+$('lback').onclick=$('later').onclick=()=>show('list');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.tab=b.dataset.t;save();draw();$('tabs').querySelector('[aria-selected=true]')?.focus()};
+$('rstars').onclick=e=>{const b=e.target.closest('button');if(!b)return;setNote(s.rateFor,+b.dataset.n);show('list')};
+$('hstars').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;setNote(s.r,note(s.r)===n?0:n);draw();$('hstars').querySelector(`[data-n="${n}"]`)?.focus()};
 $('back').onclick=$('pback').onclick=$('pclose').onclick=()=>show('list');
 $('topant').onclick=()=>{$('copied').textContent='';show('pantry')};
 $('menu').onclick=()=>{const r=rec();((s.menu??={})[WK.debut]??={})[r.id]=!menu().includes(r);save();draw()};
 $('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){const h=b.dataset.g;OPEN.has(h)?OPEN.delete(h):OPEN.add(h);draw();[...$('plist').querySelectorAll('.more')].find(n=>n.dataset.g===h)?.focus();return}if(b.dataset.del){s.extra=s.extra.filter(x=>x.id!==b.dataset.del);save();draw();return}const x=items().find(x=>x.id===b.dataset.p);(s.pl??={})[x.id]={st:CYC[stat(x)],t:Date.now()};save();draw();[...$('plist').querySelectorAll('button')].find(n=>n.dataset.p===x.id)?.focus()};
 $('addf').onsubmit=e=>{e.preventDefault();const n=$('addn').value.trim();if(!n)return;if(!items().some(x=>x.n.toLowerCase()===n.toLowerCase()))(s.extra??=[]).push({id:'x'+Date.now()+'-'+s.extra.length,n,g:'Ajoutés par toi',st:'ok',m:n.toLowerCase().replace(/'/g,'’').replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),d:'2026-01-01'});$('addn').value='';save();draw()};
-$('copy').onclick=async()=>{const t='Mon placard au '+new Date().toLocaleDateString('fr-FR')+'\n'+Object.entries(ST).map(([k,[h]])=>{const l=items().filter(x=>stat(x)===k);return l.length?h+' : '+l.map(x=>x.n).join(', '):''}).filter(Boolean).join('\n')+'\nAu menu, pas encore cuisiné : '+(todo().map(r=>r.name).join(', ')||'rien');
+$('copy').onclick=async()=>{const t='Mon placard au '+new Date().toLocaleDateString('fr-FR')+'\n'+Object.entries(ST).map(([k,[h]])=>{const l=items().filter(x=>stat(x)===k);return l.length?h+' : '+l.map(x=>x.n).join(', '):''}).filter(Boolean).join('\n')+'\nAu menu, pas encore cuisiné : '+(todo().map(r=>r.name).join(', ')||'rien')+'\nNos notes : '+(RECIPES.filter(r=>note(r.id)).sort((a,b)=>note(b.id)-note(a.id)).map(r=>r.name+' '+note(r.id)+'/5').join(', ')||'aucune pour l’instant');
  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copié. Colle-le dans la conversation avec Claude.'}catch{$('copied').textContent=t}};
 $('ing').onchange=e=>{me().ck[e.target.id]=e.target.checked;save()};
 $('start').onclick=()=>{sound();awake();show('cook')};

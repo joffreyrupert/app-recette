@@ -4,12 +4,13 @@
 // par 1 : l'étape tourne pendant les suivantes (act = minutes de travail avant de la lancer).
 // att n : il faut attendre la fin de l'étape située n rangs plus haut. pq 1 : temps à vérifier sur le paquet.
 // ap [appareil, réglage] remplace la force du feu (air fryer, four). pl : conseil pour la plaque vitrocéramique.
+// Une recette : id (ne jamais le changer, il garde la note), cu rayon du classeur (Italien, Asiatique…), col couleurs.
 // Matériel : plaque vitrocéramique, four classique, Ninja double bac 9 L, blender.
 const SANS = 'Sans couvercle', AVEC = 'Avec couvercle', CS = ' c. à soupe', CC = ' c. à café';
 window.MATERIEL = 'Plaque vitrocéramique, four classique, Ninja double bac 9 L et blender';
 window.SEMAINE = {debut:'2026-12-29', ids:['quesadillas','sorrentina','teriyaki','bobun','padthai','parmentier']};
 window.RECIPES = [
-{id:'quesadillas',name:'Quesadillas au bœuf',sub:'Salade maïs, avocat et citron vert',col:['#e8a33d','#8a3a12'],
+{id:'quesadillas',cu:'Mexicain',name:'Quesadillas au bœuf',sub:'Salade maïs, avocat et citron vert',col:['#e8a33d','#8a3a12'],
  warn:'Regarde la date du bœuf haché. Dépassée et pas congelée à temps : on le jette.',
  ing:{
   'Farce':['500 g de bœuf haché','1 oignon jaune','1 poivron rouge','1 boîte de maïs (285 g), la moitié pour la farce','1 c. à soupe de concentré de tomate','1 c. à soupe d’huile d’olive','Sel et poivre'],
@@ -28,7 +29,7 @@ window.RECIPES = [
  {t:'Fais la salade',c:'8 min',f:0,q:[['1','laitue'],['250 g','tomates cerises'],['2','avocats'],['L’autre moitié','du maïs'],['1','citron vert, le jus'],['3'+CS,'huile d’olive'],['1 pincée','sel']],d:['Lave et essore la salade','Coupe les tomates en deux et l’avocat en dés','Mélange le jus du citron vert, l’huile et le sel au fond du saladier','Ajoute tout et mélange au dernier moment']},
  {t:'Sers',c:'2 min',att:2,f:0,q:[['1'+CS,'crème fraîche par assiette'],['Quelques feuilles','coriandre']],d:['Coupe chaque quesadilla en 3 triangles','Sers avec la salade, la crème et la coriandre']}]},
 
-{id:'sorrentina',name:'Gnocchi alla sorrentina',sub:'Gratinés au four, tomate et mozzarella',col:['#d9361f','#f4efe2'],
+{id:'sorrentina',cu:'Italien',name:'Gnocchi alla sorrentina',sub:'Gratinés au four, tomate et mozzarella',col:['#d9361f','#f4efe2'],
  ing:{
   'Sauce':['2 boîtes de pulpe de tomate (800 g)','2 gousses d’ail, ou 2 c. à café d’ail surgelé','3 c. à soupe d’huile d’olive','1 c. à café de sucre','1 c. à café d’origan','Sel et poivre'],
   'Gnocchis':['1 kg de gnocchis frais (2 paquets)','250 g de mozzarella (2 boules)','50 g de parmesan râpé','Basilic frais'],
@@ -42,7 +43,7 @@ window.RECIPES = [
  {t:'Gratine au four',m:12,att:5,f:0,ap:['Four','220 °C, grill les 2 dernières min'],q:[['Tous','les gnocchis en sauce'],['250 g','mozzarella en dés'],['50 g','parmesan râpé']],d:['Verse les gnocchis dans le plat','Répartis la mozzarella et le parmesan dessus','Enfourne, et passe en grill à la fin si tu veux plus doré'],tip:'Surveille pendant le grill : ça brûle en 1 min.'},
  {t:'Sers',c:'2 min',f:0,q:[['Quelques feuilles','basilic']],d:['Laisse reposer 2 min, c’est brûlant','Ajoute le basilic et sers'],tip:'Une salade verte à côté, et c’est complet.'}]},
 
-{id:'teriyaki',name:'Poulet teriyaki',sub:'Riz et brocolis rôtis',col:['#7a3b16','#5d8c2f'],
+{id:'teriyaki',cu:'Asiatique',name:'Poulet teriyaki',sub:'Riz et brocolis rôtis',col:['#7a3b16','#5d8c2f'],
  warn:'Regarde la date du poulet. Dépassée et pas congelé à temps : on le jette.',
  ing:{
   'Poulet':['600 g de hauts de cuisse de poulet désossés','1 c. à soupe d’huile végétale'],
@@ -58,7 +59,7 @@ window.RECIPES = [
  {t:'Laque à la sauce',m:2,f:2,lid:SANS,pl:'Baisse à 6 : le sucre de la sauce brûle vite.',q:[['Toute','la sauce teriyaki']],d:['Remue la sauce, la fécule tombe au fond','Verse-la sur le poulet','Remue jusqu’à ce qu’elle épaississe et brille']},
  {t:'Sers',c:'2 min',att:5,f:0,q:[['1'+CS,'graines de sésame'],['2','oignons verts émincés']],d:['Riz, poulet et brocolis dans chaque assiette','Termine avec le sésame et les oignons verts']}]},
 
-{id:'bobun',name:'Bo bun au bœuf citronnelle',sub:'Vermicelles, crudités et nems',col:['#f1e6c8','#6a8f2e'],
+{id:'bobun',cu:'Asiatique',name:'Bo bun au bœuf citronnelle',sub:'Vermicelles, crudités et nems',col:['#f1e6c8','#6a8f2e'],
  warn:'Regarde la date du bœuf. Dépassée et pas congelé à temps : on le jette.',
  ing:{
   'Bœuf mariné':['500 g de rumsteak','2 tiges de citronnelle, ou 2 c. à café de citronnelle surgelée','2 c. à soupe de nuoc-mâm','1 c. à soupe de sucre','2 gousses d’ail, ou 2 c. à café d’ail surgelé','2 c. à soupe d’huile végétale'],
@@ -75,7 +76,7 @@ window.RECIPES = [
  {t:'Saisis le bœuf',m:5,att:6,pl:'Préchauffe la poêle 3 min à 8 sur 9, sinon le bœuf rend son eau.',f:3,lid:SANS,q:[['1'+CS,'huile végétale'],['500 g','bœuf mariné']],d:['Cuis la première moitié 2 à 3 min','Réserve, puis cuis la seconde moitié'],tip:'En deux fois, il grille au lieu de bouillir.'},
  {t:'Monte les bols',c:'3 min',att:3,f:0,q:[['Tout','vermicelles, crudités, bœuf, nems'],['2 à 3'+CS,'sauce par bol']],d:['Crudités au fond, vermicelles par-dessus','Ajoute le bœuf et les nems coupés en deux','Cacahuètes et herbes dessus, la sauce, puis mélange']}]},
 
-{id:'padthai',name:'Pad thaï au poulet',sub:'Nouilles de riz, cacahuètes et citron vert',col:['#e9b062','#c8452a'],
+{id:'padthai',cu:'Asiatique',name:'Pad thaï au poulet',sub:'Nouilles de riz, cacahuètes et citron vert',col:['#e9b062','#c8452a'],
  warn:'Regarde la date du poulet. Dépassée et pas congelé à temps : on le jette.',
  ing:{
   'Poulet et garniture':['500 g de blancs de poulet','4 œufs','200 g de pousses de haricot mungo','4 oignons verts','2 gousses d’ail, ou 2 c. à café d’ail surgelé','3 c. à soupe d’huile végétale'],
@@ -94,7 +95,7 @@ window.RECIPES = [
  {t:'Pousses et oignons verts',m:1,f:2,lid:SANS,pl:'Éteins la plaque à la fin.',q:[['200 g','pousses de mungo'],['4','oignons verts']],d:['Ajoute-les et mélange 1 min : ils doivent rester croquants']},
  {t:'Sers',c:'2 min',f:0,q:[['80 g','cacahuètes concassées'],['1','citron vert en quartiers'],['Quelques feuilles','coriandre']],d:['Sers dans les assiettes','Parsème de cacahuètes et de coriandre','Un quartier de citron vert à presser par assiette']}]},
 
-{id:'parmentier',name:'Hachis parmentier',sub:'Purée maison gratinée',col:['#f2d58a','#8a4a1c'],
+{id:'parmentier',cu:'Français',name:'Hachis parmentier',sub:'Purée maison gratinée',col:['#f2d58a','#8a4a1c'],
  warn:'Regarde la date du bœuf haché. Dépassée et pas congelée à temps : on le jette.',
  ing:{
   'Viande':['600 g de bœuf haché','2 oignons jaunes','2 gousses d’ail, ou 2 c. à café d’ail surgelé','2 c. à soupe de concentré de tomate','½ cube de bouillon de bœuf','1 c. à café d’origan','1 c. à soupe d’huile d’olive','Sel et poivre'],
@@ -112,7 +113,7 @@ window.RECIPES = [
  {t:'Monte et enfourne',m:20,att:3,f:0,ap:['Four','200 °C, grill les 3 dernières min'],q:[['Toute','la viande'],['Toute','la purée'],['60 g','gruyère râpé'],['Quelques noisettes','beurre']],d:['Étale la viande au fond du plat','Couvre de purée et lisse à la fourchette','Parsème de gruyère et de petits morceaux de beurre','Enfourne, et passe en grill à la fin pour dorer']},
  {t:'Sers',c:'5 min',f:0,q:[['1','salade verte, si tu veux']],d:['Laisse reposer 5 min avant de servir'],tip:'Les restes : au frigo dans les 2 h, à manger sous 3 jours, ou au congélateur.'}]},
 
-{id:'chili',name:'Chili con carne',sub:'Riz basmati et crème fraîche',col:['#e0492b','#7a1410'],
+{id:'chili',cu:'Mexicain',name:'Chili con carne',sub:'Riz basmati et crème fraîche',col:['#e0492b','#7a1410'],
  warn:'Regarde la date du bœuf haché. Dépassée et pas congelée à temps : on le jette.',
  ing:{
   'Viande et légumes':['700 g de bœuf haché','1 oignon jaune','1 poivron rouge','2 gousses d’ail, ou 2 c. à café d’ail surgelé'],
@@ -131,7 +132,7 @@ window.RECIPES = [
  {t:'Ajoute les haricots',m:10,f:1,lid:SANS,q:[['1 boîte','haricots rouges, rincés']],d:['Ajoute les haricots dans la sauce','Laisse épaissir en remuant de temps en temps'],pl:'Éteins la plaque 2 min avant la fin, elle continue de chauffer.'},
  {t:'Goûte et sers',c:'1 min',att:2,f:0,q:[['1'+CS,'crème fraîche par assiette'],['Quelques feuilles','coriandre']],d:['Ajuste le sel et les épices','Sers le chili sur le riz, avec la crème et la coriandre'],tip:'Les restes : au frigo dans les 2 h, à manger sous 3 jours, ou au congélateur.'}]},
 
-{id:'bibimbap',name:'Bibimbap au bœuf',sub:'Légumes à l’air fryer',col:['#f6ead2','#c4471f'],
+{id:'bibimbap',cu:'Asiatique',name:'Bibimbap au bœuf',sub:'Légumes à l’air fryer',col:['#f6ead2','#c4471f'],
  warn:'Regarde la date du rumsteak. Dépassée et pas congelé à temps : on le jette.',
  ing:{
   'Bœuf mariné':['480 g de rumsteak (2 barquettes)','3 c. à soupe de sauce soja','1 c. à soupe de sucre','1 c. à soupe d’huile de sésame','2 gousses d’ail, ou 2 c. à café d’ail surgelé'],
@@ -149,7 +150,7 @@ window.RECIPES = [
  {t:'Œufs au plat',m:3,pl:'Décale la poêle 1 min avant de casser les œufs : la plaque est encore très chaude.',f:2,lid:SANS,q:[['1'+CS,'huile végétale'],['4','œufs']],d:['Casse les œufs dans la poêle','Arrête quand le blanc est pris']},
  {t:'Monte les bols',c:'3 min',att:4,f:0,q:[['2'+CS,'graines de sésame'],['4','oignons verts émincés'],['1'+CS,'sauce par bol, pour commencer']],d:['Riz au fond, légumes et bœuf en petits tas','L’œuf au centre, sésame et oignons verts dessus','Ajoute la sauce et mélange tout avant de manger'],tip:'La sauce pique : ajoutes-en petit à petit.'}]},
 
-{id:'udon',name:'Udon au poulet épicé',sub:'Sauce miso cacahuète',col:['#d9a25a','#a82a17'],
+{id:'udon',cu:'Asiatique',name:'Udon au poulet épicé',sub:'Sauce miso cacahuète',col:['#d9a25a','#a82a17'],
  warn:'Cuis le poulet haché du boucher le jour même ou le lendemain.',
  ing:{
   'Sauce miso cacahuète':['80 g de beurre de cacahuète','50 g de miso blanc','40 ml de vinaigre de riz','40 ml de sauce soja','2 c. à soupe de sucre','1 c. à café de MSG, si tu en as'],
@@ -167,7 +168,7 @@ window.RECIPES = [
  {t:'Cuis les udon',m:3,pq:1,att:4,f:3,lid:SANS,q:[['400 g','nouilles udon']],d:['Plonge les udon dans l’eau qui bout','Règle le minuteur sur le temps du paquet','Égoutte-les bien']},
  {t:'Assemble',c:'2 min',f:0,q:[['Tout le bol','sauce miso cacahuète'],['400 g','udon égouttés']],d:['Mélange les udon avec la sauce cacahuète','Ajoute le poulet épicé dessus','Termine par la salade d’herbes']}]},
 
-{id:'curry',name:'Curry de pois chiches',sub:'Végétarien, lait de coco et épinards',col:['#eda52f','#f7dfa6'],
+{id:'curry',cu:'Indien',name:'Curry de pois chiches',sub:'Végétarien, lait de coco et épinards',col:['#eda52f','#f7dfa6'],
  ing:{
   'Curry':['1 grande boîte de pois chiches (530 g)','400 ml de lait de coco','1 boîte de pulpe de tomate (400 g)','200 g d’épinards surgelés','1 oignon jaune','3 gousses d’ail, ou 3 c. à café d’ail surgelé','3 cm de gingembre frais','1 citron vert','2 c. à soupe d’huile végétale','Sel'],
   'Épices':['2 c. à soupe de curry en poudre','1 c. à café de curcuma','1 c. à café de cumin','1 c. à café de garam masala'],
@@ -182,7 +183,7 @@ window.RECIPES = [
  {t:'Épinards',m:5,att:2,f:2,lid:SANS,q:[['200 g','épinards surgelés']],d:['Ajoute-les directement dans la sauce','Remue jusqu’à ce qu’ils soient décongelés et chauds']},
  {t:'Citron et service',c:'1 min',att:2,f:0,q:[['1','citron vert pressé'],['Quelques feuilles','coriandre']],d:['Ajoute le jus hors du feu, puis goûte le sel','Sers sur le riz avec la coriandre']}]},
 
-{id:'orzotto',name:'Orzotto au chorizo',sub:'Risoni crémeux au parmesan',col:['#f0b54a','#b5301c'],
+{id:'orzotto',cu:'Italien',name:'Orzotto au chorizo',sub:'Risoni crémeux au parmesan',col:['#f0b54a','#b5301c'],
  ing:{'Orzotto':['400 g de risoni','150 g de chorizo','1 oignon jaune','1 poivron rouge','2 gousses d’ail, ou 2 c. à café d’ail surgelé','200 g d’épinards surgelés','2 cubes de bouillon de volaille','60 g de parmesan râpé','1 c. à café de paprika fumé','Poivre'],
   'Matériel à sortir':['1 grande sauteuse avec couvercle','1 casserole pour le bouillon','1 louche']},
  steps:[
@@ -195,7 +196,7 @@ window.RECIPES = [
  {t:'Parmesan et repos',m:2,pl:'Retire la sauteuse de la plaque : même éteinte, elle chauffe encore.',f:0,lid:AVEC,q:[['60 g','parmesan râpé'],['La moitié','chorizo grillé'],['1 tour','poivre']],d:['Coupe le feu','Mélange tout, puis couvre']},
  {t:'Sers',c:'1 min',f:0,q:[['Le reste','chorizo grillé']],d:['Parsème-le sur les assiettes'],tip:'Trop épais ? Détends avec un fond de bouillon. Ne sale qu’après avoir goûté.'}]},
 
-{id:'pesto',name:'Pâtes au pesto maison',sub:'Basilic, pignons et tomates cerises',col:['#7fae3c','#d8321f'],
+{id:'pesto',cu:'Italien',name:'Pâtes au pesto maison',sub:'Basilic, pignons et tomates cerises',col:['#7fae3c','#d8321f'],
  ing:{
   'Pesto':['60 g de basilic (3 bottes)','40 g de pignons de pin','60 g de parmesan râpé','1 gousse d’ail, ou 1 c. à café d’ail surgelé','120 ml d’huile d’olive','Sel'],
   'Pâtes':['500 g de pâtes','200 g de tomates cerises','1 grosse c. à soupe de gros sel'],

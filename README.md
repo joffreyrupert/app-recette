@@ -14,6 +14,8 @@ et marche aussi hors ligne.
 - `placard.js` : les produits du placard
 - `sw.js`, `manifest.webmanifest`, `icon-*.png` : installation sur téléphone et mode hors ligne
 
+Chaque semaine, seul `window.SEMAINE` (dans `recettes.js`) change : les anciennes recettes restent dans la bibliothèque, rangées par cuisine (champ `cu`), avec leur note sur 5.
+
 Chaque push sur `main` republie le site (GitHub Pages, « Deploy from a branch » sur `main`).
 La progression, les cases cochées et le placard sont gardés dans le navigateur (localStorage).
 Après une modification, recharge la page deux fois pour voir la nouvelle version.
