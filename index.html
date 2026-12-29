@@ -95,7 +95,8 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
 </main>
 <main id="cook" hidden>
   <div class="top">
-    <div class="wrap"><button id="quit">Ingrédients</button><span id="count"></span></div>
+    <div class="wrap"><button id="toall">← Recettes</button><button id="quit">Ingrédients</button></div>
+    <div class="wrap"><span id="count"></span></div>
     <div class="wrap"><div class="dots" id="dots"></div></div>
   </div>
   <div class="wrap" id="others" style="width:100%"></div>
@@ -145,7 +146,11 @@ const pot=([a,b])=>`<svg viewBox="0 0 400 210" aria-hidden="true"><g fill="none"
 $('mat').textContent=window.MATERIEL;
 $('lpot').innerHTML=pot(RECIPES[0].col);
 
-function show(v){s.view=v;save();draw();scrollTo(0,0)}
+// Le geste ou bouton « retour » du téléphone remonte d'un écran (cuisine → ingrédients → liste) au lieu de fermer l'app.
+const PARENT={cook:'home',home:'list',pantry:'list'};
+const guard=()=>{if(s.view!=='list'&&!history.state?.g)history.pushState({g:1},'')};
+function show(v){s.view=v;save();draw();scrollTo(0,0);if(v==='list'&&history.state?.g)history.back();else guard()}
+addEventListener('popstate',()=>{if(s.view==='list')return;s.view=PARENT[s.view];save();draw();scrollTo(0,0);guard()});
 function draw(){
  for(const v of ['list','home','cook','pantry'])$(v).hidden=s.view!==v;
  if(s.view==='pantry'){const L=lists(),g={};for(const x of items())(g[x.g]??=[]).push(x);
@@ -203,6 +208,7 @@ $('copy').onclick=async()=>{const t='Mon placard au '+new Date().toLocaleDateStr
 $('ing').onchange=e=>{me().ck[e.target.id]=e.target.checked;save()};
 $('start').onclick=()=>{sound();awake();show('cook')};
 $('quit').onclick=()=>show('home');
+$('toall').onclick=()=>show('list');
 $('prev').onclick=()=>{me().i=Math.max(0,me().i-1);show('cook')};
 $('next').onclick=()=>{sound();const m=me(),k=m.i;if(rec().steps[k].par&&!m.tm[k])m.tm[k]={end:Date.now()+left(s.r,k)*1000};next()};
 $('mark').onclick=()=>{setDone(s.r,!done(s.r));save();draw()};
@@ -225,7 +231,7 @@ const boot=d=>{
  if(d?.per&&R(d.r))s=d;
  // Une recette dont les étapes ont changé repart du début, en gardant les ingrédients cochés.
  for(const id in s.per){const x=s.per[id],g=R(id)?.steps.map(p=>p.t).join('|');if(x.sig!==g){if(x.i||Object.keys(x.tm).length){x.i=0;x.tm={}}x.sig=g}}
- draw();setInterval(tick,250)};
+ draw();guard();setInterval(tick,250)};
 try{if(!window.claude&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch{}
 window.claude?.hot?.snapshot?.(()=>s);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
