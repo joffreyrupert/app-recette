@@ -188,7 +188,7 @@ function tick(){
   if(t.end){const l=left(id,k);
    if(p.stir&&l>0){const n=Math.floor((p.m*60-l)/(p.stir*60));if(n>(t.n||0)){t.n=n;t.say=Date.now();beep(2);save()}}
    if(l<=0){t.end=0;t.left=0;t.done=1;beep(5);save()}}
-  if((t.end||t.done)&&!(id===s.r&&+k===me().i))oth.push(`<button data-r="${id}" data-k="${k}"><span>${p.t}</span><span>${t.done?'Terminé, OK':t.say&&Date.now()-t.say<60000?'Remue !':fmt(left(id,k))}</span></button>`)}}
+  if((t.end||t.done)&&!(id===s.r&&+k===me().i))oth.push(`<button data-r="${id}" data-k="${k}"><span>${p.t}</span><span>${t.done?'Terminé, OK':t.say&&Date.now()-t.say<60000?(p.sv||'Remue !'):fmt(left(id,k))}</span></button>`)}}
  if(s.view!=='cook')return;
  const h=oth.join('');if($('others').dataset.h!==h){$('others').innerHTML=h;$('others').dataset.h=h}
  const m=me(),p=rec().steps[m.i],w=p.att?m.i-p.att:-1,wt=w>=0&&m.tm[w];
@@ -200,7 +200,7 @@ function tick(){
  $('time').textContent=fmt(left(s.r,m.i));
  $('clock').classList.toggle('done',!!t?.done);
  $('play').textContent=t?.done?'Étape suivante':t?.end?'Pause':t?'Continuer':'Lancer';
- const g=t?.done?'C’est prêt !':t?.say&&Date.now()-t.say<60000?'Remue maintenant !':'';
+ const g=t?.done?'C’est prêt !':t?.say&&Date.now()-t.say<60000?(p.sv||'Remue maintenant !'):'';
  if($('msg').textContent!==g)$('msg').textContent=g;
  const z=Date.now()-armed<3000?'Appuie encore pour remettre à zéro':'Remettre à zéro';$('reset').hidden=!t;if($('reset').textContent!==z)$('reset').textContent=z;
 }

@@ -19,7 +19,7 @@ window.PLACARD = [
 {"id": "sel", "n": "Sel", "g": "Bases", "st": "ok", "m": "(^|gros )sel", "d": "2026-12-11"},
 {"id": "poivre", "n": "Poivre", "g": "Bases", "st": "ok", "m": "poivre", "d": "2026-12-11"},
 {"id": "sucre", "n": "Sucre", "g": "Bases", "st": "ok", "m": "sucre", "d": "2026-12-11"},
-{"id": "farine", "n": "Farine", "g": "Bases", "st": "?", "m": "farine", "d": "2026-12-11"},
+{"id": "farine", "n": "Farine", "g": "Bases", "st": "?", "m": "farine(?!use)", "d": "2026-12-11"},
 {"id": "riz-thai", "n": "Riz thaï", "g": "Bases", "st": "ok", "m": "riz thaï", "d": "2026-12-11"},
 {"id": "riz-basmati", "n": "Riz basmati", "g": "Bases", "st": "ok", "m": "riz basmati", "d": "2026-12-11"},
 {"id": "bouillon-volaille", "n": "Bouillon de volaille", "g": "Bases", "st": "ok", "m": "bouillon de volaille", "d": "2026-12-11"},
@@ -33,5 +33,10 @@ window.PLACARD = [
 {"id": "gochujang", "n": "Gochujang", "g": "Épicerie asiatique", "st": "?", "m": "gochujang", "d": "2026-12-11"},
 {"id": "gochugaru", "n": "Gochugaru", "g": "Épicerie asiatique", "st": "?", "m": "gochugaru", "d": "2026-12-11"},
 {"id": "miso", "n": "Miso blanc", "g": "Épicerie asiatique", "st": "?", "m": "miso", "d": "2026-12-11"},
+{"id": "muscade", "n": "Muscade", "g": "Épices et herbes", "st": "?", "m": "muscade", "d": "2026-12-29"},
+{"id": "fecule", "n": "Fécule de maïs (Maïzena)", "g": "Bases", "st": "?", "m": "fécule", "d": "2026-12-29"},
+{"id": "mirin", "n": "Mirin", "g": "Épicerie asiatique", "st": "?", "m": "mirin", "d": "2026-12-29"},
+{"id": "nuoc-mam", "n": "Nuoc-mâm", "g": "Épicerie asiatique", "st": "?", "m": "nuoc", "d": "2026-12-29"},
+{"id": "tamarin", "n": "Pâte de tamarin", "g": "Épicerie asiatique", "st": "?", "m": "tamarin", "d": "2026-12-29"},
 {"id": "msg", "n": "MSG", "g": "Épicerie asiatique", "st": "?", "m": "msg", "d": "2026-12-11"}
 ];
