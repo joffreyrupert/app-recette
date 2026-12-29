@@ -83,6 +83,9 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
 #addf{display:flex;gap:10px;margin-top:24px}#addf input{flex:1;font:16px Figtree,system-ui,sans-serif;min-height:52px;padding:0 14px;border:2px solid var(--soft);border-radius:14px;background:var(--bg);color:var(--ink)}
 #need{margin-top:20px}
 .stars{font-style:normal;color:var(--star);letter-spacing:2px;font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.chips button{min-height:44px;padding:0 14px;font-size:15px;border-radius:99px;background:none;box-shadow:inset 0 0 0 2px var(--soft)}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.empty{margin-top:20px}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-top:22px;border-bottom:4px solid var(--red);scrollbar-width:none}
 .tabs button{flex:none;border-radius:14px 14px 0 0;min-height:48px;padding:0 16px;font-size:16px}
 .tabs [aria-selected=true]{background:var(--red);color:#fff}
@@ -103,7 +106,7 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
 </main>
 <main id="lib" hidden>
   <header class="hero" style="padding-bottom:22px"><div class="wrap"><button id="lback" class="plain">← Le menu de la semaine</button><h1>Ma bibliothèque</h1><p>Toutes tes recettes, rangées par cuisine. Les mieux notées en premier.</p></div></header>
-  <div class="wrap"><div class="tabs" id="tabs" role="tablist"></div><div id="libl" style="padding-bottom:32px"></div></div>
+  <div class="wrap"><div class="chips" id="chips"><button data-f="quick">Rapide · 35 min max</button><button data-f="top">★ 4 étoiles et plus</button></div><div class="tabs" id="tabs" role="tablist"></div><div id="libl" style="padding-bottom:32px"></div></div>
 </main>
 <main id="rate" hidden>
   <header class="hero" style="padding-bottom:40px"><div class="wrap"><p id="rname"></p><h1>C’était bon ?</h1><p>Note-la pour la retrouver dans ta bibliothèque.</p><div class="rate" id="rstars"></div><button class="plain" id="later">Plus tard</button></div></header>
@@ -170,6 +173,7 @@ const BEANS=[[120,92,-18],[163,104,14],[246,103,-12],[288,90,20],[160,80,0],[205
 const pot=([a,b])=>`<svg viewBox="0 0 400 210" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"><path d="M150 62c-14-16 12-24 0-44"/><path d="M200 56c-14-18 12-26 0-48"/><path d="M250 62c-14-16 12-24 0-44"/></g><path d="M62 118H22a10 10 0 0 0 0 22h40M338 118h40a10 10 0 0 1 0 22h-40" fill="#260807"/><path d="M58 92h284v118H58z" fill="#3d0f0c"/><path d="M286 92h56v118h-56z" fill="#260807"/><path d="M74 108h12v102H74z" fill="#6d2a22"/><ellipse cx="200" cy="92" rx="146" ry="30" fill="#6d2a22"/><ellipse cx="200" cy="93" rx="132" ry="23" fill="${a}"/>${BEANS.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="${b}" transform="rotate(${r} ${x} ${y})"/>`).join('')}<g fill="#3f8f3a"><path d="M222 84c-10-12 6-18 8-6 4-12 20-6 8 6z"/><path d="M262 82c-8-9 4-14 6-5 3-9 15-4 6 5z"/></g></svg>`;
 const dish=([a,b])=>`<svg class="dish" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="${a}" stroke="#6d2a22" stroke-width="3"/><ellipse cx="16" cy="18" rx="5" ry="2.6" fill="${b}" transform="rotate(-20 16 18)"/><ellipse cx="29" cy="20" rx="5" ry="2.6" fill="${b}" transform="rotate(15 29 20)"/><ellipse cx="22" cy="30" rx="5" ry="2.6" fill="${b}"/></svg>`;
 const note=id=>s.notes?.[id]?.n||0;
+const rapide=r=>Math.round(plan(r)/5)*5<=35;
 const starTxt=n=>n?`<em class="stars" aria-label="Notée ${n} sur 5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</em>`:'';
 const starBtns=n=>[1,2,3,4,5].map(k=>`<button data-n="${k}" aria-label="${k} sur 5" aria-pressed="${k<=n}">${k<=n?'★':'☆'}</button>`).join('');
 const card=r=>{const p=s.per[r.id],on=p&&(p.i||Object.keys(p.tm).length);return `<button class="rec${done(r.id)?' cooked':''}" data-r="${r.id}">${dish(r.col)}<div><strong>${r.name}</strong>${starTxt(note(r.id))}<span>${on?`En cours, étape ${p.i+1} sur ${r.steps.length}`:`${dureeTxt(plan(r))}. ${r.sub}`}</span></div></button>`};
@@ -186,9 +190,11 @@ function draw(){
  for(const v of ['list','home','cook','pantry','lib','rate'])$(v).hidden=s.view!==v;
  if(s.view==='rate'){const r=R(s.rateFor)||rec();$('rname').textContent=r.name;$('rstars').innerHTML=starBtns(note(r.id));return}
  if(s.view==='lib'){const cus=[...new Set(RECIPES.map(r=>r.cu||'Autres'))].sort((a,b)=>a.localeCompare(b,'fr')),tab=cus.includes(s.tab)?s.tab:'Toutes';
-  $('tabs').innerHTML=['Toutes',...cus].map(c=>`<button role="tab" aria-selected="${c===tab}" data-t="${esc(c)}">${esc(c)}<small>${c==='Toutes'?RECIPES.length:RECIPES.filter(r=>(r.cu||'Autres')===c).length}</small></button>`).join('');
-  const l=RECIPES.filter(r=>tab==='Toutes'||(r.cu||'Autres')===tab).sort((a,b)=>(note(b.id)-note(a.id))||a.name.localeCompare(b.name,'fr'));
-  $('libl').innerHTML=l.map(card).join('');return}
+  const F=s.f||{},ok=RECIPES.filter(r=>(!F.quick||rapide(r))&&(!F.top||note(r.id)>=4));
+  for(const b of $('chips').children)b.setAttribute('aria-pressed',!!F[b.dataset.f]);
+  $('tabs').innerHTML=['Toutes',...cus].map(c=>`<button role="tab" aria-selected="${c===tab}" data-t="${esc(c)}">${esc(c)}<small>${ok.filter(r=>c==='Toutes'||(r.cu||'Autres')===c).length}</small></button>`).join('');
+  const l=ok.filter(r=>tab==='Toutes'||(r.cu||'Autres')===tab).sort((a,b)=>(note(b.id)-note(a.id))||a.name.localeCompare(b.name,'fr'));
+  $('libl').innerHTML=l.map(card).join('')||`<p class="empty">${F.top&&!RECIPES.some(r=>note(r.id)>=4)?'Aucune recette notée 4 étoiles ou plus pour l’instant. Note-les à la fin de chaque recette.':'Aucune recette ne correspond. Enlève un filtre ou change d’onglet.'}</p>`;return}
  if(s.view==='pantry'){const L=lists(),g={};for(const x of items())(g[x.g]??=[]).push(x);
   $('buy').innerHTML=line('À racheter',L.out)+line('Bientôt fini',L.low)+line('À vérifier pour le menu',L.unk)||'<p>Rien à racheter pour le menu.</p>';$('buy').style.paddingTop='20px';
   const row=x=>{const t=ST[stat(x)];return `<div class="it"><span>${esc(x.n)}</span>${x.id[0]==='x'&&s.extra?.includes(x)?`<button class="del" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.n)}">Suppr.</button>`:''}<button class="${t[1]}" data-p="${esc(x.id)}">${t[0]}</button></div>`};
@@ -238,6 +244,7 @@ function tick(){
 function next(){const m=me();if(m.tm[m.i]?.done)delete m.tm[m.i];if(m.back>m.i){m.i=m.back;delete m.back;show('cook')}else if(m.i<rec().steps.length-1){delete m.back;m.i++;show('cook')}else{setDone(s.r,1);s.per[s.r]=blank(s.r);s.rateFor=s.r;show('rate')}}
 $('all').onclick=$('libl').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.r){s.r=b.dataset.r;show('home')}};
 $('tolib').onclick=()=>show('lib');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;(s.f??={})[f]=!s.f[f];save();draw();b.focus()};
 $('lback').onclick=$('later').onclick=()=>show('list');
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.tab=b.dataset.t;save();draw();$('tabs').querySelector('[aria-selected=true]')?.focus()};
 $('rstars').onclick=e=>{const b=e.target.closest('button');if(!b)return;setNote(s.rateFor,+b.dataset.n);show('list')};
