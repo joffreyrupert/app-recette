@@ -94,6 +94,7 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
 .hrate{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-bottom:14px;border-bottom:1px solid var(--soft)}.hrate .rate{margin:0}.hrate .rate button{min-width:44px;min-height:48px;font-size:30px}
 #rate .rate button{color:var(--sun);font-size:52px;min-width:58px;min-height:64px}
 #later{margin-top:26px}
+.ver{font-size:13px;opacity:.6;padding-bottom:28px;text-align:center}
 label span small{display:block;font-size:14px;opacity:.75}label span b{font-weight:800;white-space:nowrap}
 #shopl h3{margin-top:28px}#sprog{font-weight:800;margin-top:20px}.note{font-size:15px;opacity:.8}
 .xrow{display:flex;align-items:center;gap:8px}.xrow label{flex:1}.xrow button{background:none;min-height:44px;padding:0 8px;font-size:15px}
@@ -108,6 +109,7 @@ label span small{display:block;font-size:14px;opacity:.75}label span b{font-weig
   <div class="wrap"><button class="wide" id="toshop" style="margin-top:20px"></button></div>
   <div class="wrap duo"><button id="topant"></button><button id="tolib">Ma bibliothèque</button></div>
   <div class="wrap" id="all"></div>
+  <p class="wrap ver">Version du 29 décembre : bibliothèque, filtres et liste de courses</p>
 </main>
 <main id="shop" hidden>
   <header class="hero" style="padding-bottom:22px"><div class="wrap"><button id="sback" class="plain">← Le menu de la semaine</button><h1>Ma liste de courses</h1><p id="ssub"></p></div></header>
@@ -325,7 +327,8 @@ const boot=d=>{
  // Une recette dont les étapes ont changé repart du début, en gardant les ingrédients cochés.
  for(const id in s.per){const x=s.per[id],g=R(id)?.steps.map(p=>p.t).join('|');if(x.sig!==g){if(x.i||Object.keys(x.tm).length){x.i=0;x.tm={}}x.sig=g}}
  draw();guard();setInterval(tick,250)};
-try{if(!window.claude&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch{}
+// Quand une nouvelle version prend le relais, la page se recharge une fois pour l'afficher.
+try{if(!window.claude&&'serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=1;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}}catch{}
 window.claude?.hot?.snapshot?.(()=>s);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
