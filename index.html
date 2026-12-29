@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1f0a09);--ink:light-dark(#2b0d0b,#ffe9e2);--red:light-dark(#b8261b,#8f1d15);--soft:light-dark(#fbe3dd,#3a1512);--sun:#ffc93c;--deep:#3d0f0c}
+:root{color-scheme:light dark;--alert:light-dark(#b8261b,#ff6a4d);--bg:light-dark(#fff,#1f0a09);--ink:light-dark(#2b0d0b,#ffe9e2);--red:light-dark(#b8261b,#8f1d15);--soft:light-dark(#fbe3dd,#3a1512);--sun:#ffc93c;--deep:#3d0f0c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -30,8 +30,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .wrap{max-width:640px;margin:auto;padding-inline:20px}
 .hero{background:var(--red);color:#fff;padding-top:calc(28px + env(safe-area-inset-top,0px))}
 .hero p{margin-top:10px}
-.hero svg{display:block;width:100%;height:auto;margin-top:8px}
-.warn{background:var(--sun);color:var(--deep);padding-block:14px}
+.hero svg{display:block;width:100%;height:auto}
+.hrow{display:flex;gap:14px;align-items:flex-end}.hrow>div:first-child{flex:1;padding-bottom:20px}.hrow>.pot{flex:none;width:clamp(96px,27vw,130px)}
+.warn{background:var(--soft);box-shadow:inset 6px 0 var(--alert);padding-block:14px}.warn p::before{content:'Attention · ';font-weight:800;color:var(--alert)}
 label{display:flex;gap:14px;align-items:center;min-height:48px;border-bottom:1px solid var(--soft);cursor:pointer}
 label input{width:24px;height:24px;flex:none;accent-color:#b8261b;margin:0}
 label:has(:checked) span{opacity:.55;text-decoration:line-through}
@@ -62,10 +63,13 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
 .row button{flex:1;padding:0 8px}
 .row .go{flex:2}
 .clock.done .go{background:var(--deep);color:#fff}
-.rec{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;padding:16px 20px;margin-top:12px;text-align:start}
-.rec strong{font-size:21px;line-height:1.2}.rec span{font-weight:400}
+.clock .zero{background:none;color:inherit;min-height:44px;margin-top:6px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#topant b{background:var(--red);color:#fff;border-radius:99px;padding:2px 10px;margin-left:8px;font-size:15px}
+.more{width:100%;min-height:48px;margin-top:8px;font-size:15px;background:none;box-shadow:inset 0 0 0 2px var(--soft)}
+.rec{display:flex;gap:14px;align-items:center;justify-content:flex-start;width:100%;padding:16px 20px;margin-top:12px;text-align:start}
+.rec>div{display:flex;flex-direction:column}.rec strong{font-size:21px;line-height:1.2}.rec span{font-weight:400}.dish{flex:none;width:46px;height:46px}.cooked .dish{opacity:.5}
 #all{padding-bottom:32px}.plain{background:#0000004d;color:#fff;padding:0 16px;min-height:44px;margin-bottom:16px}
-.hint{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--sun);color:var(--deep)}
+.hint{margin-top:14px;padding:12px 14px;border-radius:14px;border:2px solid var(--soft)}
 .hint b{display:block}.wait{margin-top:14px;font-weight:800}
 #all h2{font-size:26px;margin-top:28px}.cooked strong{opacity:.65}
 #mark{width:100%;margin-top:24px}#eta{font-weight:800}.hero small{display:block;font-size:15px;margin-top:6px}
@@ -79,8 +83,8 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
 </head>
 <body>
 <main id="list">
-  <header class="hero"><div class="wrap"><h1>Mes recettes pas à pas</h1><p>Toutes pour 4 personnes</p><small id="mat"></small><div id="lpot"></div></div></header>
-  <div class="wrap"><button class="wide go" id="topant" style="margin-top:20px"></button></div>
+  <header class="hero"><div class="wrap"><h1>Mes recettes pas à pas</h1><div class="hrow"><div><p>Toutes pour 4 personnes</p><small id="mat"></small></div><div class="pot" id="lpot"></div></div></div></header>
+  <div class="wrap"><button class="wide" id="topant" style="margin-top:20px"></button></div>
   <div class="wrap" id="all"></div>
 </main>
 <main id="pantry" hidden>
@@ -89,7 +93,7 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
   <form id="addf"><input id="addn" maxlength="40" placeholder="Autre produit" aria-label="Autre produit à ajouter"><button class="go">Ajouter</button></form><div id="plist"></div><div class="foot"><button class="go" id="pclose">Fermer le placard</button></div></div>
 </main>
 <main id="home" hidden>
-  <header class="hero"><div class="wrap"><button id="back" class="plain">← Toutes les recettes</button><h1 id="name"></h1><p id="sub"></p><p id="eta"></p><div id="rpot"></div></div></header>
+  <header class="hero"><div class="wrap"><button id="back" class="plain">← Toutes les recettes</button><h1 id="name"></h1><div class="hrow"><div><p id="sub"></p><p id="eta"></p></div><div class="pot" id="rpot"></div></div></div></header>
   <div class="warn" id="warn"><p class="wrap"></p></div>
   <div class="wrap"><div id="need"></div><div id="ing"></div><button id="mark"></button><button class="wide" id="menu"></button><div class="foot"><button class="go" id="start"></button></div></div>
 </main>
@@ -109,8 +113,8 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--soft)}dt{font-weight:
 {
 const $=i=>document.getElementById(i),RECIPES=window.RECIPES;
 const FEU=['Sans feu','Feu doux','Feu moyen','Feu vif'],PLQ=['','3 sur 9','6 sur 9','8 sur 9'];
-const KEY='cuisine-v2',R=id=>RECIPES.find(r=>r.id===id),blank=id=>({i:0,ck:{},tm:{},sig:R(id).steps.map(p=>p.t).join('|')});
-let s={view:'list',r:'chili',per:{}},ac,lock;
+const OPEN=new Set(),KEY='cuisine-v2',R=id=>RECIPES.find(r=>r.id===id),blank=id=>({i:0,ck:{},tm:{},sig:R(id).steps.map(p=>p.t).join('|')});
+let s={view:'list',r:'chili',per:{}},ac,lock,armed=0;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Placard : le réglage fait dans l'app l'emporte s'il est plus récent que la date du fichier.
 const ST={ok:['En stock',''],low:['Bientôt fini','low'],out:['À racheter','out'],'?':['À vérifier','unk']},CYC={'?':'ok',ok:'low',low:'out',out:'ok'};
@@ -143,6 +147,7 @@ function beep(n){try{navigator.vibrate?.([300,150,300])}catch{}if(!ac)return;for
 async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
 const BEANS=[[120,92,-18],[163,104,14],[246,103,-12],[288,90,20],[160,80,0],[205,92,8]];
 const pot=([a,b])=>`<svg viewBox="0 0 400 210" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="7" stroke-linecap="round"><path d="M150 62c-14-16 12-24 0-44"/><path d="M200 56c-14-18 12-26 0-48"/><path d="M250 62c-14-16 12-24 0-44"/></g><path d="M62 118H22a10 10 0 0 0 0 22h40M338 118h40a10 10 0 0 1 0 22h-40" fill="#260807"/><path d="M58 92h284v118H58z" fill="#3d0f0c"/><path d="M286 92h56v118h-56z" fill="#260807"/><path d="M74 108h12v102H74z" fill="#6d2a22"/><ellipse cx="200" cy="92" rx="146" ry="30" fill="#6d2a22"/><ellipse cx="200" cy="93" rx="132" ry="23" fill="${a}"/>${BEANS.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="${b}" transform="rotate(${r} ${x} ${y})"/>`).join('')}<g fill="#3f8f3a"><path d="M222 84c-10-12 6-18 8-6 4-12 20-6 8 6z"/><path d="M262 82c-8-9 4-14 6-5 3-9 15-4 6 5z"/></g></svg>`;
+const dish=([a,b])=>`<svg class="dish" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="${a}" stroke="#6d2a22" stroke-width="3"/><ellipse cx="16" cy="18" rx="5" ry="2.6" fill="${b}" transform="rotate(-20 16 18)"/><ellipse cx="29" cy="20" rx="5" ry="2.6" fill="${b}" transform="rotate(15 29 20)"/><ellipse cx="22" cy="30" rx="5" ry="2.6" fill="${b}"/></svg>`;
 $('mat').textContent=window.MATERIEL;
 $('lpot').innerHTML=pot(RECIPES[0].col);
 
@@ -155,8 +160,10 @@ function draw(){
  for(const v of ['list','home','cook','pantry'])$(v).hidden=s.view!==v;
  if(s.view==='pantry'){const L=lists(),g={};for(const x of items())(g[x.g]??=[]).push(x);
   $('buy').innerHTML=line('À racheter',L.out)+line('Bientôt fini',L.low)+line('À vérifier pour le menu',L.unk)||'<p>Rien à racheter pour le menu.</p>';$('buy').style.paddingTop='20px';
-  $('plist').innerHTML=Object.entries(g).map(([h,l])=>`<h3>${esc(h)}</h3>`+l.map(x=>{const t=ST[stat(x)];return `<div class="it"><span>${esc(x.n)}</span>${x.id[0]==='x'&&s.extra?.includes(x)?`<button class="del" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.n)}">Suppr.</button>`:''}<button class="${t[1]}" data-p="${esc(x.id)}">${t[0]}</button></div>`}).join('')).join('');return}
- if(s.view==='list'){const L=lists(),c=L.out.length+L.low.length+L.unk.length;$('topant').textContent='Mon placard'+(c?` (${c} à voir)`:'');const card=r=>{const p=s.per[r.id],on=p&&(p.i||Object.keys(p.tm).length);return `<button class="rec${done(r.id)?' cooked':''}" data-r="${r.id}"><strong>${r.name}</strong><span>${on?`En cours, étape ${p.i+1} sur ${r.steps.length}`:`${dureeTxt(plan(r))}. ${r.sub}`}</span></button>`};
+  const row=x=>{const t=ST[stat(x)];return `<div class="it"><span>${esc(x.n)}</span>${x.id[0]==='x'&&s.extra?.includes(x)?`<button class="del" data-del="${esc(x.id)}" aria-label="Supprimer ${esc(x.n)}">Suppr.</button>`:''}<button class="${t[1]}" data-p="${esc(x.id)}">${t[0]}</button></div>`};
+  $('plist').innerHTML=Object.entries(g).map(([h,l])=>{const ok=l.filter(x=>stat(x)==='ok'),ko=l.filter(x=>stat(x)!=='ok'),o=OPEN.has(h);
+   return `<h3>${esc(h)}</h3>`+ko.map(row).join('')+(ok.length?(o?ok.map(row).join(''):'')+`<button class="more" data-g="${esc(h)}" aria-expanded="${o}">${o?'Replier les produits en stock':`Voir les ${ok.length} en stock`}</button>`:'')}).join('');return}
+ if(s.view==='list'){const L=lists(),c=L.out.length+L.low.length+L.unk.length;$('topant').innerHTML='Mon placard'+(c?`<b>${c} à voir</b>`:'');const card=r=>{const p=s.per[r.id],on=p&&(p.i||Object.keys(p.tm).length);return `<button class="rec${done(r.id)?' cooked':''}" data-r="${r.id}">${dish(r.col)}<div><strong>${r.name}</strong><span>${on?`En cours, étape ${p.i+1} sur ${r.steps.length}`:`${dureeTxt(plan(r))}. ${r.sub}`}</span></div></button>`};
   const wk=menu(),sec=(h,l)=>l.length?`<h2>${h}</h2>`+l.map(card).join(''):'';
   $('all').innerHTML=sec('Au menu cette semaine',wk.filter(r=>!done(r.id)))+sec('Déjà cuisinées',wk.filter(r=>done(r.id)))+sec('Autres recettes',RECIPES.filter(r=>!wk.includes(r)));return}
  const r=rec(),m=me();
@@ -170,7 +177,7 @@ function draw(){
  $('count').textContent=`Étape ${m.i+1} sur ${r.steps.length}, à table vers ${heure(plan(r,m.i))}`;
  $('dots').innerHTML=r.steps.map((_,k)=>`<i class="${k<=m.i?'on':''}"></i>`).join('');
  $('step').innerHTML=`<h2>${p.t}</h2><div class="facts"><div>${p.ap?`<strong>${p.ap[0]}</strong><small>${p.ap[1]}</small>`:`<span class="fire">${[1,2,3].map(k=>`<i class="${k<=p.f?'on':''}"></i>`).join('')}</span><strong>${FEU[p.f]}</strong><small>${p.f?'Plaque : '+PLQ[p.f]:'Rien à chauffer'}</small>`}</div><div><strong>${p.c||p.m+' min'}</strong><small>${p.pq?'Vérifie sur le paquet':p.lid||'Environ'}</small></div></div><p class="wait" id="wait" hidden></p>${p.pl?`<p class="hint"><b>Plaque vitrocéramique</b>${p.pl}</p>`:''}<dl>${p.q.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><ol>${p.d.map(x=>`<li>${x}</li>`).join('')}</ol>`+(p.tip?`<p class="tip">${p.tip}</p>`:'')+
-  (p.m?`<div class="clock" id="clock"><b id="time"></b><span id="msg" role="status"></span><div class="row">${p.pq?'<button id="minus">−1 min</button>':'<button id="reset">À zéro</button>'}<button class="go" id="play"></button><button id="plus">+1 min</button></div></div>`:'');
+  (p.m?`<div class="clock" id="clock"><b id="time"></b><span id="msg" role="status"></span><div class="row"><button id="minus">−1 min</button><button class="go" id="play"></button><button id="plus">+1 min</button></div><button class="zero" id="reset" hidden></button></div>`:'');
  $('prev').disabled=!m.i;$('prev').style.opacity=m.i?1:.4;
  
  tick();
@@ -195,13 +202,14 @@ function tick(){
  $('play').textContent=t?.done?'Étape suivante':t?.end?'Pause':t?'Continuer':'Lancer';
  const g=t?.done?'C’est prêt !':t?.say&&Date.now()-t.say<60000?'Remue maintenant !':'';
  if($('msg').textContent!==g)$('msg').textContent=g;
+ const z=Date.now()-armed<3000?'Appuie encore pour remettre à zéro':'Remettre à zéro';$('reset').hidden=!t;if($('reset').textContent!==z)$('reset').textContent=z;
 }
 function next(){const m=me();if(m.tm[m.i]?.done)delete m.tm[m.i];if(m.back>m.i){m.i=m.back;delete m.back;show('cook')}else if(m.i<rec().steps.length-1){delete m.back;m.i++;show('cook')}else{setDone(s.r,1);s.per[s.r]=blank(s.r);show('list')}}
 $('all').onclick=e=>{const b=e.target.closest('button');if(b){s.r=b.dataset.r;show('home')}};
 $('back').onclick=$('pback').onclick=$('pclose').onclick=()=>show('list');
 $('topant').onclick=()=>{$('copied').textContent='';show('pantry')};
 $('menu').onclick=()=>{const r=rec();((s.menu??={})[WK.debut]??={})[r.id]=!menu().includes(r);save();draw()};
-$('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.del){s.extra=s.extra.filter(x=>x.id!==b.dataset.del);save();draw();return}const x=items().find(x=>x.id===b.dataset.p);(s.pl??={})[x.id]={st:CYC[stat(x)],t:Date.now()};save();draw();[...$('plist').querySelectorAll('button')].find(n=>n.dataset.p===x.id)?.focus()};
+$('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){const h=b.dataset.g;OPEN.has(h)?OPEN.delete(h):OPEN.add(h);draw();[...$('plist').querySelectorAll('.more')].find(n=>n.dataset.g===h)?.focus();return}if(b.dataset.del){s.extra=s.extra.filter(x=>x.id!==b.dataset.del);save();draw();return}const x=items().find(x=>x.id===b.dataset.p);(s.pl??={})[x.id]={st:CYC[stat(x)],t:Date.now()};save();draw();[...$('plist').querySelectorAll('button')].find(n=>n.dataset.p===x.id)?.focus()};
 $('addf').onsubmit=e=>{e.preventDefault();const n=$('addn').value.trim();if(!n)return;if(!items().some(x=>x.n.toLowerCase()===n.toLowerCase()))(s.extra??=[]).push({id:'x'+Date.now()+'-'+s.extra.length,n,g:'Ajoutés par toi',st:'ok',m:n.toLowerCase().replace(/'/g,'’').replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),d:'2026-01-01'});$('addn').value='';save();draw()};
 $('copy').onclick=async()=>{const t='Mon placard au '+new Date().toLocaleDateString('fr-FR')+'\n'+Object.entries(ST).map(([k,[h]])=>{const l=items().filter(x=>stat(x)===k);return l.length?h+' : '+l.map(x=>x.n).join(', '):''}).filter(Boolean).join('\n')+'\nAu menu, pas encore cuisiné : '+(todo().map(r=>r.name).join(', ')||'rien');
  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copié. Colle-le dans la conversation avec Claude.'}catch{$('copied').textContent=t}};
@@ -217,7 +225,7 @@ $('others').onclick=e=>{const b=e.target.closest('button');if(!b)return;const sa
  if(m.i>k)m.back=Math.max(m.back||0,m.i);m.i=k;show('cook')};
 $('step').onclick=e=>{
  const id=e.target.id,m=me(),k=m.i,t=m.tm[k];if(!['play','plus','minus','reset'].includes(id))return;sound();awake();
- if(id==='reset')delete m.tm[k];
+ if(id==='reset'){if(Date.now()-armed<3000){delete m.tm[k];armed=0}else armed=Date.now()}
  else if(id==='plus'||id==='minus'){const l=Math.max(60,left(s.r,k)+(id==='plus'?60:-60)),run=t?.end||t?.done;m.tm[k]={...t,done:0,left:l,end:run?Date.now()+l*1000:0}}
  else if(t?.done)return next();
  else if(t?.end)m.tm[k]={...t,left:left(s.r,k),end:0};
