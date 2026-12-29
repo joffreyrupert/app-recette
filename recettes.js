@@ -81,18 +81,17 @@ window.RECIPES = [
  warn:'Regarde la date du poulet. Dépassée et pas congelé à temps : on le jette.',
  ing:{
   'Poulet et garniture':['500 g de blancs de poulet','4 œufs','200 g de pousses de haricot mungo','4 oignons verts','2 gousses d’ail, ou 2 c. à café d’ail surgelé','3 c. à soupe d’huile végétale'],
-  'Sauce':['3 c. à soupe de pâte de tamarin','4 c. à soupe de nuoc-mâm','3 c. à soupe de sucre','1 c. à soupe de sauce soja','3 c. à soupe d’eau','½ c. à café de piment en poudre, si tu aimes'],
+  'Sauce':['1 bouteille de sauce pad thaï toute prête (143 ml)','½ c. à café de piment en poudre, si tu aimes'],
   'Nouilles':['400 g de nouilles de riz plates'],
   'Pour servir':['80 g de cacahuètes grillées','1 citron vert','Coriandre'],
   'Matériel à sortir':['1 très grande poêle ou un wok','1 grande casserole avec couvercle','1 passoire','2 spatules']},
  steps:[
  {t:'Mets l’eau à chauffer',m:9,par:1,act:1,f:3,lid:AVEC,pl:'Sur ta plaque, 2 L mettent environ 9 min à bouillir.',q:[['2 L','eau']],d:['Mets l’eau à chauffer à couvert et lance le minuteur']},
  {t:'Prépare tout',c:'10 min',f:0,q:[['500 g','blancs de poulet'],['2 gousses','ail'],['4','oignons verts'],['200 g','pousses de mungo'],['80 g','cacahuètes'],['1','citron vert']],d:['Coupe le poulet en fines lanières','Hache l’ail','Coupe les oignons verts en tronçons de 3 cm','Rince les pousses, concasse les cacahuètes, coupe le citron en quartiers']},
- {t:'Prépare la sauce',c:'3 min',f:0,q:[['3'+CS,'pâte de tamarin'],['4'+CS,'nuoc-mâm'],['3'+CS,'sucre'],['1'+CS,'sauce soja'],['3'+CS,'eau'],['½'+CC,'piment en poudre, si tu aimes']],d:['Mélange tout jusqu’à ce que le sucre fonde','Goûte : salé, sucré et acide à la fois'],tip:'Pas de tamarin ? Mets le jus d’1 citron vert et 1 c. à soupe de sucre en plus.'},
- {t:'Cuis les nouilles',m:4,pq:1,att:3,f:2,lid:SANS,q:[['400 g','nouilles de riz plates'],['1'+CS,'huile végétale']],d:['Plonge les nouilles dans l’eau qui bout','Règle le minuteur sur le temps du paquet, moins 1 min','Égoutte, rince à l’eau froide et mélange avec l’huile'],tip:'Garde-les un peu fermes : elles finissent de cuire dans la poêle.'},
+ {t:'Cuis les nouilles',m:4,pq:1,att:2,f:2,lid:SANS,q:[['400 g','nouilles de riz plates'],['1'+CS,'huile végétale']],d:['Plonge les nouilles dans l’eau qui bout','Règle le minuteur sur le temps du paquet, moins 1 min','Égoutte, rince à l’eau froide et mélange avec l’huile'],tip:'Garde-les un peu fermes : elles finissent de cuire dans la poêle.'},
  {t:'Saisis le poulet',m:6,f:3,lid:SANS,pl:'Préchauffe la poêle 3 min à 8 sur 9.',q:[['2'+CS,'huile végétale'],['500 g','poulet en lanières'],['2 gousses','ail haché']],d:['Étale le poulet et laisse dorer 2 min sans toucher','Remue et cuis encore 3 min','Ajoute l’ail pour la dernière minute'],tip:'Plus de rose au centre.'},
  {t:'Œufs brouillés',m:2,f:2,lid:SANS,pl:'Baisse à 6 : les œufs attachent vite.',q:[['4','œufs']],d:['Pousse le poulet sur un côté','Casse les œufs de l’autre côté et brouille-les','Mélange avec le poulet quand ils sont pris']},
- {t:'Nouilles et sauce',m:3,f:2,lid:SANS,q:[['Toutes','les nouilles'],['Toute','la sauce']],d:['Ajoute les nouilles et la sauce','Mélange avec deux spatules jusqu’à ce que la sauce soit absorbée'],tip:'Petite poêle ? Fais cette étape en deux fois.'},
+ {t:'Nouilles et sauce',m:3,f:2,lid:SANS,q:[['Toutes','les nouilles'],['1 bouteille','sauce pad thaï (143 ml)'],['½'+CC,'piment en poudre, si tu aimes']],d:['Ajoute les nouilles, puis verse toute la sauce et le piment','Mélange avec deux spatules jusqu’à ce que la sauce soit absorbée','Goûte et ajoute un filet de citron vert si besoin'],tip:'Pas assez de sauce ? Complète avec 1 c. à soupe de nuoc-mâm, 1 de sucre et 1 de sauce soja.'},
  {t:'Pousses et oignons verts',m:1,f:2,lid:SANS,pl:'Éteins la plaque à la fin.',q:[['200 g','pousses de mungo'],['4','oignons verts']],d:['Ajoute-les et mélange 1 min : ils doivent rester croquants']},
  {t:'Sers',c:'2 min',f:0,q:[['80 g','cacahuètes concassées'],['1','citron vert en quartiers'],['Quelques feuilles','coriandre']],d:['Sers dans les assiettes','Parsème de cacahuètes et de coriandre','Un quartier de citron vert à presser par assiette']}]},
 

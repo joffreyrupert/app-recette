@@ -189,7 +189,7 @@ const pot=([a,b])=>`<svg viewBox="0 0 400 210" aria-hidden="true"><g fill="none"
 const dish=([a,b])=>`<svg class="dish" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="${a}" stroke="#6d2a22" stroke-width="3"/><ellipse cx="16" cy="18" rx="5" ry="2.6" fill="${b}" transform="rotate(-20 16 18)"/><ellipse cx="29" cy="20" rx="5" ry="2.6" fill="${b}" transform="rotate(15 29 20)"/><ellipse cx="22" cy="30" rx="5" ry="2.6" fill="${b}"/></svg>`;
 const note=id=>s.notes?.[id]?.n||0;
 const bought=()=>(s.buy??={})[WK.debut]??={},extras=()=>(s.bx??={})[WK.debut]??=[];
-const PL=['boîte','bouquet','tête','tige','boule','pot','morceau','tablette'];
+const PL=['boîte','bouquet','tête','tige','boule','pot','morceau','tablette','bouteille'];
 const qte=e=>{if(!e.n)return e.pr||'';let n=e.n,u=e.u;if(u==='g'&&n>=1000){n/=1000;u='kg'}if(u==='cl'&&n>=100){n/=100;u='L'}
  return String(Math.round(n*100)/100).replace('.',',')+(u?' '+(n>1&&PL.includes(u)?u+'s':u):'')+(e.pr?` (${e.pr})`:'')};
 function shopList(){const rs=todo(),m=new Map();

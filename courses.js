@@ -11,7 +11,7 @@ window.COURSES = {
  bobun:[[FL,'Citronnelle',2,'tige'],[FL,'Citron vert',1],[FL,'Laitue',0.5],[FL,'Carottes',2],[FL,'Concombre',0.5],[FL,'Pousses de haricot mungo',150,'g'],[FL,'Menthe',1,'bouquet'],[FL,'Coriandre',1,'bouquet'],
   [BO,'Rumsteak',500,'g'],[EP,'Cacahuètes grillées',60,'g'],[MO,'Vermicelles de riz',300,'g'],[SU,'Nems',8,'','si tu en veux']],
  padthai:[[FL,'Pousses de haricot mungo',200,'g'],[FL,'Oignons verts',4],[FL,'Citron vert',1],[FL,'Coriandre',1,'bouquet'],
-  [BO,'Blancs de poulet',500,'g'],[CR,'Œufs',4],[EP,'Cacahuètes grillées',80,'g'],[MO,'Nouilles de riz plates',400,'g']],
+  [BO,'Blancs de poulet',500,'g'],[CR,'Œufs',4],[EP,'Cacahuètes grillées',80,'g'],[MO,'Nouilles de riz plates',400,'g'],[MO,'Sauce pad thaï',1,'bouteille','143 ml, type Suzi Wan']],
  parmentier:[[FL,'Pommes de terre farineuses',1.2,'kg','Bintje ou Agria'],[BO,'Bœuf haché',600,'g'],[CR,'Beurre',80,'g'],[CR,'Lait',25,'cl'],[CR,'Gruyère râpé',60,'g']],
  chili:[[FL,'Poivron rouge',1],[FL,'Coriandre',1,'bouquet'],[BO,'Bœuf haché',700,'g'],[CR,'Crème fraîche',20,'cl'],[EP,'Pulpe de tomate',2,'boîte','400 g'],[EP,'Haricots rouges',1,'boîte']],
  bibimbap:[[FL,'Carottes',2],[FL,'Courgette',1],[FL,'Champignons',200,'g'],[FL,'Pousses de haricot mungo',180,'g'],[FL,'Oignons verts',4],
