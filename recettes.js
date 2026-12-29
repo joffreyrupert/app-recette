@@ -4,11 +4,12 @@
 // par 1 : l'étape tourne pendant les suivantes (act = minutes de travail avant de la lancer).
 // att n : il faut attendre la fin de l'étape située n rangs plus haut. pq 1 : temps à vérifier sur le paquet.
 // ap [appareil, réglage] remplace la force du feu (air fryer, four). pl : conseil pour la plaque vitrocéramique.
-// Une recette : id (ne jamais le changer, il garde la note), cu rayon du classeur (Italien, Asiatique…), col couleurs.
+// Une recette : id (ne jamais le changer, il garde la note), cu rayon du classeur (Italien, Asiatique…), col couleurs,
+// pour : remplace « Pour 4 personnes » quand la recette en fait plus ou moins.
 // Matériel : plaque vitrocéramique, four classique, Ninja double bac 9 L, blender.
 const SANS = 'Sans couvercle', AVEC = 'Avec couvercle', CS = ' c. à soupe', CC = ' c. à café';
 window.MATERIEL = 'Plaque vitrocéramique, four classique, Ninja double bac 9 L et blender';
-window.SEMAINE = {debut:'2026-12-29', ids:['quesadillas','sorrentina','teriyaki','bobun','padthai','parmentier']};
+window.SEMAINE = {debut:'2026-12-29', ids:['quesadillas','sorrentina','teriyaki','bobun','padthai','parmentier','galette']};
 window.RECIPES = [
 {id:'quesadillas',cu:'Mexicain',name:'Quesadillas au bœuf',sub:'Salade maïs, avocat et citron vert',col:['#e8a33d','#8a3a12'],
  warn:'Regarde la date du bœuf haché. Dépassée et pas congelée à temps : on le jette.',
@@ -112,6 +113,21 @@ window.RECIPES = [
  {t:'Fais la purée',c:'8 min',att:5,f:0,q:[['Toutes','les pommes de terre, égouttées'],['60 g','beurre'],['250 ml','lait chaud'],['1 pincée','muscade, si tu en as']],d:['Égoutte les pommes de terre','Écrase-les au presse-purée','Ajoute le beurre, puis le lait petit à petit','Goûte et sale'],tip:'Pas de blender : la purée deviendrait collante.'},
  {t:'Monte et enfourne',m:20,att:3,f:0,ap:['Four','200 °C, grill les 3 dernières min'],q:[['Toute','la viande'],['Toute','la purée'],['60 g','gruyère râpé'],['Quelques noisettes','beurre']],d:['Étale la viande au fond du plat','Couvre de purée et lisse à la fourchette','Parsème de gruyère et de petits morceaux de beurre','Enfourne, et passe en grill à la fin pour dorer']},
  {t:'Sers',c:'5 min',f:0,q:[['1','salade verte, si tu veux']],d:['Laisse reposer 5 min avant de servir'],tip:'Les restes : au frigo dans les 2 h, à manger sous 3 jours, ou au congélateur.'}]},
+
+{id:'galette',cu:'Français',name:'Galettes frangipane',pour:'Pour 2 galettes de 6 à 8 parts',sub:'Frangipane maison, pâte feuilletée du commerce',col:['#e8b45a','#f6e2b0'],
+ warn:'Sors le beurre du frigo 1 h avant : il doit être bien mou. Les pâtes, elles, restent au frigo jusqu’au dernier moment.',
+ ing:{
+  'Frangipane':['250 g de poudre d’amande','200 g de sucre','150 g de beurre mou','4 œufs','2 c. à soupe de rhum ambré, si tu aimes'],
+  'Galettes':['4 pâtes feuilletées rondes, pur beurre','2 fèves, ou 2 amandes entières'],
+  'Dorure et sirop':['1 jaune d’œuf','1 c. à soupe de lait','2 c. à soupe de sucre et 2 c. à soupe d’eau, pour le sirop'],
+  'Matériel à sortir':['2 plaques du four et du papier cuisson','1 saladier et un fouet, ou un batteur','1 pinceau','1 couteau']},
+ steps:[
+ {t:'Fais la frangipane',c:'10 min',f:0,q:[['150 g','beurre mou'],['200 g','sucre'],['4','œufs'],['250 g','poudre d’amande'],['2'+CS,'rhum, si tu aimes']],d:['Fouette le beurre et le sucre jusqu’à ce que ce soit crémeux','Ajoute les œufs un par un en fouettant','Ajoute la poudre d’amande et le rhum, mélange'],tip:'Mets-la au frigo pendant que le four chauffe : elle s’étale mieux bien froide.'},
+ {t:'Allume le four',m:15,par:1,act:1,f:0,ap:['Four','200 °C'],q:[['200 °C','four, chaleur normale']],d:['Allume le four et lance le minuteur','Pendant ce temps, monte les galettes']},
+ {t:'Monte les galettes',c:'10 min',f:0,q:[['4','pâtes feuilletées'],['Toute','la frangipane'],['2','fèves']],d:['Déroule 2 pâtes, chacune sur une plaque avec son papier cuisson','Étale la moitié de la frangipane sur chacune, en laissant 3 cm de bord','Pose la fève près du bord, pas au centre : le couteau la trouverait','Mouille le bord avec un peu d’eau, couvre avec une 2e pâte et appuie tout le tour pour souder']},
+ {t:'Dore et décore',c:'5 min',f:0,q:[['1','jaune d’œuf'],['1'+CS,'lait']],d:['Mélange le jaune et le lait','Dore le dessus au pinceau, sans couler sur les bords : ils ne gonfleraient pas','Dessine des arcs avec le dos du couteau, sans percer la pâte','Fais 5 petits trous au centre pour laisser sortir la vapeur'],tip:'Si tu as le temps, 15 min au frigo avant de cuire : elles gonflent mieux.'},
+ {t:'Cuis les galettes',m:35,stir:10,sv:'Rappel four !',att:3,f:0,ap:['Four','200 °C, puis 180 °C'],q:[['2 plaques','galettes, sur 2 niveaux']],d:['Enfourne les 2 plaques et lance le minuteur','1er rappel, à 10 min : baisse le four à 180 °C','2e rappel, à 20 min : inverse les 2 plaques, haut et bas','3e rappel, à 30 min : elles doivent être bien dorées, sinon laisse jusqu’à la fin'],tip:'Ton four n’a pas de chaleur tournante : inverser les plaques évite une galette pâle et une brûlée.'},
+ {t:'Sirop et service',c:'5 min',f:0,q:[['2'+CS,'sucre'],['2'+CS,'eau']],d:['Fais fondre le sucre dans l’eau, 30 s au micro-ondes','À la sortie du four, passe le sirop au pinceau : ça les fait briller','Laisse tiédir 20 min avant de couper'],tip:'Elles se gardent 2 jours sous un torchon. Réchauffe 10 min à 150 °C avant de servir.'}]},
 
 {id:'chili',cu:'Mexicain',name:'Chili con carne',sub:'Riz basmati et crème fraîche',col:['#e0492b','#7a1410'],
  warn:'Regarde la date du bœuf haché. Dépassée et pas congelée à temps : on le jette.',

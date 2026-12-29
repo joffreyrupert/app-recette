@@ -105,7 +105,7 @@ label span small{display:block;font-size:14px;opacity:.75}label span b{font-weig
 </head>
 <body>
 <main id="list">
-  <header class="hero"><div class="wrap"><h1>Mes recettes pas à pas</h1><div class="hrow"><div><p>Toutes pour 4 personnes</p><small id="mat"></small></div><div class="pot" id="lpot"></div></div></div></header>
+  <header class="hero"><div class="wrap"><h1>Mes recettes pas à pas</h1><div class="hrow"><div><p>Les plats sont pour 4 personnes</p><small id="mat"></small></div><div class="pot" id="lpot"></div></div></div></header>
   <div class="wrap"><button class="wide" id="toshop" style="margin-top:20px"></button></div>
   <div class="wrap duo"><button id="topant"></button><button id="tolib">Ma bibliothèque</button></div>
   <div class="wrap" id="all"></div>
@@ -241,7 +241,7 @@ function draw(){
   $('all').innerHTML=sec('Au menu cette semaine',wk.filter(r=>!done(r.id)))+sec('Déjà cuisinées',wk.filter(r=>done(r.id)));return}
  const r=rec(),m=me();
  if(s.view==='home'){
-  $('name').textContent=r.name;$('sub').textContent='Pour 4 personnes. '+r.sub+'.';const n=plan(r,m.i);$('eta').textContent=`Environ ${dureeTxt(n)}${m.i?' restantes':''}. À table vers ${heure(n)} si tu t’y mets maintenant.`;$('mark').textContent=done(r.id)?'Remettre au menu':'Marquer comme cuisinée';const inM=menu().includes(r);$('mark').hidden=!inM;$('menu').textContent=inM?'Retirer du menu de la semaine':'Ajouter au menu de la semaine';
+  $('name').textContent=r.name;$('sub').textContent=(r.pour||'Pour 4 personnes')+'. '+r.sub+'.';const n=plan(r,m.i);$('eta').textContent=`Environ ${dureeTxt(n)}${m.i?' restantes':''}. À table vers ${heure(n)} si tu t’y mets maintenant.`;$('mark').textContent=done(r.id)?'Remettre au menu':'Marquer comme cuisinée';const inM=menu().includes(r);$('mark').hidden=!inM;$('menu').textContent=inM?'Retirer du menu de la semaine':'Ajouter au menu de la semaine';
   const nd=items().filter(x=>uses(x,r)),by=k=>nd.filter(x=>stat(x)===k);$('need').innerHTML=line('À racheter',by('out'))+line('Bientôt fini',by('low'))+line('À vérifier dans ton placard',by('?'))||'<p><b>Placard :</b> tout est en stock.</p>';$('rpot').innerHTML=pot(r.col);$('hstars').innerHTML=starBtns(note(r.id));
   $('warn').hidden=!r.warn;$('warn').firstElementChild.textContent=r.warn||'';
   $('ing').innerHTML=Object.entries(r.ing).map(([h,l],a)=>`<h3>${h}</h3>`+l.map((x,b)=>`<label><input type="checkbox" id="c${a}-${b}"${m.ck[`c${a}-${b}`]?' checked':''}><span>${x}</span></label>`).join('')).join('');
