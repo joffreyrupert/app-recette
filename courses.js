@@ -19,7 +19,7 @@ window.COURSES = {
  udon:[[FL,'Concombre',1],[FL,'Coriandre',1,'bouquet'],[FL,'Oignons verts',8],[BO,'Poulet haché',800,'g'],[SC,'Beurre de cacahuète',80,'g'],[MO,'Nouilles udon',400,'g']],
  curry:[[FL,'Gingembre frais',1,'morceau','3 cm'],[FL,'Citron vert',1],[FL,'Coriandre',1,'bouquet'],[EP,'Pois chiches',1,'boîte','530 g'],[EP,'Lait de coco',40,'cl'],[EP,'Pulpe de tomate',1,'boîte','400 g'],[SU,'Épinards',200,'g']],
  orzotto:[[FL,'Poivron rouge',1],[FR,'Chorizo',150,'g'],[CR,'Parmesan râpé',60,'g'],[EP,'Risoni',400,'g'],[SU,'Épinards',200,'g']],
- galette:[[CR,'Beurre',150,'g'],[CR,'Œufs',5],[FR,'Pâtes feuilletées rondes',4,'','pur beurre'],[SC,'Poudre d’amande',125,'g'],[SC,'Poudre de noisette',125,'g'],[SC,'Fèves',2,'','ou 2 amandes entières'],[BS,'Rhum ambré',null,'','petite bouteille, si tu aimes']],
+ galette:[[CR,'Beurre',150,'g'],[CR,'Œufs',5],[FR,'Pâtes feuilletées rondes toutes prêtes',4,'','pur beurre'],[SC,'Poudre d’amande',125,'g'],[SC,'Poudre de noisette',125,'g'],[SC,'Fèves',2,'','ou 2 amandes entières'],[BS,'Rhum ambré',null,'','petite bouteille, si tu aimes']],
  pesto:[[FL,'Basilic',3,'bouquet'],[FL,'Tomates cerises',200,'g'],[CR,'Parmesan râpé',60,'g'],[EP,'Pignons de pin',40,'g'],[EP,'Pâtes',500,'g']]
 };
 
