@@ -11,26 +11,24 @@ const SANS = 'Sans couvercle', AVEC = 'Avec couvercle', CS = ' c. à soupe', CC 
 window.MATERIEL = 'Plaque vitrocéramique, four classique, Ninja double bac 9 L et blender';
 window.SEMAINE = {debut:'2026-12-29', ids:['quesadillas','sorrentina','teriyaki','bobun','padthai','parmentier','galette']};
 window.RECIPES = [
-{id:'quesadillas',cu:'Mexicain',name:'Quesadillas au bœuf',sub:'Guacamole et salade de maïs',col:['#e8a33d','#8a3a12'],
+{id:'quesadillas',cu:'Mexicain',name:'Quesadillas au bœuf',sub:'Guacamole maison à côté',col:['#e8a33d','#8a3a12'],
  warn:'Regarde la date du bœuf haché. Dépassée et pas congelée à temps : on le jette.',
  ing:{
-  'Farce':['500 g de bœuf haché','1 oignon jaune','1 poivron rouge','1 boîte de maïs (285 g), la moitié pour la farce','1 c. à soupe de concentré de tomate','1 c. à soupe d’huile d’olive','Sel et poivre'],
+  'Farce':['500 g de bœuf haché','1 oignon jaune','1 poivron rouge','1 boîte de maïs (285 g)','1 c. à soupe de concentré de tomate','1 c. à soupe d’huile d’olive','Sel et poivre'],
   'Épices':['2 c. à café de cumin','2 c. à café de paprika fumé','1 c. à café d’origan','½ c. à café de piment en poudre, si tu aimes'],
   'Quesadillas':['8 tortillas de blé (25 cm)','200 g de cheddar râpé'],
   'Guacamole':['2 avocats bien mûrs','½ oignon rouge','6 tomates cerises','½ citron vert','½ c. à café de cumin','1 pincée de piment en poudre, si tu aimes','Sel et poivre','Coriandre'],
-  'Salade':['1 laitue','Le reste des 250 g de tomates cerises','L’autre moitié du maïs','½ citron vert','3 c. à soupe d’huile d’olive'],
   'Pour servir':['Crème fraîche'],
-  'Matériel à sortir':['1 grande poêle','1 saladier pour la farce, 1 grand saladier pour la salade','1 bol et 1 fourchette pour le guacamole','1 plaque du four, pour garder au chaud']},
+  'Matériel à sortir':['1 grande poêle','1 saladier pour la farce','1 bol et 1 fourchette pour le guacamole','1 plaque du four, pour garder au chaud']},
  steps:[
  {t:'Prépare tout',c:'10 min',f:0,q:[['1','oignon jaune'],['1','poivron rouge'],['1 boîte','maïs']],d:['Émince l’oignon','Coupe le poivron en petits dés','Égoutte le maïs','Allume le four à 90 °C : il gardera les quesadillas au chaud']},
  {t:'Oignon et poivron',m:5,pl:'Préchauffe la poêle 2 min avant de mettre l’huile.',f:2,lid:SANS,q:[['1'+CS,'huile d’olive'],['1','oignon émincé'],['1','poivron en dés']],d:['Chauffe l’huile dans la poêle','Ajoute l’oignon et le poivron','Remue jusqu’à ce qu’ils soient tendres']},
  {t:'Dore le bœuf',m:6,pl:'Monte la plaque dès maintenant : elle met 1 à 2 min à devenir vive.',f:3,lid:SANS,q:[['500 g','bœuf haché']],d:['Laisse dorer 2 min sans toucher','Puis émiette-le à la cuillère pendant 4 min'],tip:'Il ne doit plus rester de rose.'},
- {t:'Épices et maïs',m:2,f:2,lid:SANS,pl:'Éteins la plaque à la fin : tu vas réutiliser la même poêle.',q:[['2'+CC,'cumin'],['2'+CC,'paprika fumé'],['1'+CC,'origan'],['½'+CC,'piment en poudre, si tu aimes'],['1'+CS,'concentré de tomate'],['La moitié','du maïs'],['1 pincée','sel et poivre']],d:['Ajoute tout et mélange 2 min','Verse la farce dans un saladier','Essuie la poêle avec du papier absorbant']},
+ {t:'Épices et maïs',m:2,f:2,lid:SANS,pl:'Éteins la plaque à la fin : tu vas réutiliser la même poêle.',q:[['2'+CC,'cumin'],['2'+CC,'paprika fumé'],['1'+CC,'origan'],['½'+CC,'piment en poudre, si tu aimes'],['1'+CS,'concentré de tomate'],['1 boîte','maïs égoutté'],['1 pincée','sel et poivre']],d:['Ajoute tout et mélange 2 min','Verse la farce dans un saladier','Essuie la poêle avec du papier absorbant']},
  {t:'Garnis les tortillas',c:'6 min',f:0,q:[['8','tortillas de blé'],['200 g','cheddar râpé'],['Toute','la farce']],d:['Sur une moitié de chaque tortilla : un peu de fromage, de la farce, puis encore du fromage','Replie et appuie bien'],tip:'Le fromage dessous et dessus colle les deux faces.'},
- {t:'Cuis les quesadillas',m:24,stir:3,sv:'Retourne ou change de tournée !',par:1,act:1,f:2,lid:SANS,pl:'Préchauffe la poêle à sec 2 min à 6 sur 9. Si elles noircissent, baisse à 5.',q:[['2 à la fois','quesadillas, sans huile'],['4','tournées de 6 min']],d:['Pose 2 quesadillas, le côté arrondi vers le bord','À chaque rappel, toutes les 3 min : la 1re fois retourne-les, la 2e fois mets-les au four et pose les 2 suivantes','Garde-les au four jusqu’au service'],tip:'Fais le guacamole et la salade entre deux rappels.'},
+ {t:'Cuis les quesadillas',m:24,stir:3,sv:'Retourne ou change de tournée !',par:1,act:1,f:2,lid:SANS,pl:'Préchauffe la poêle à sec 2 min à 6 sur 9. Si elles noircissent, baisse à 5.',q:[['2 à la fois','quesadillas, sans huile'],['4','tournées de 6 min']],d:['Pose 2 quesadillas, le côté arrondi vers le bord','À chaque rappel, toutes les 3 min : la 1re fois retourne-les, la 2e fois mets-les au four et pose les 2 suivantes','Garde-les au four jusqu’au service'],tip:'Fais le guacamole entre deux rappels.'},
  {t:'Fais le guacamole',c:'8 min',f:0,q:[['2','avocats bien mûrs'],['½','oignon rouge'],['6','tomates cerises'],['½','citron vert, le jus'],['½'+CC,'cumin'],['1 pincée','piment en poudre, si tu aimes'],['1 pincée','sel et poivre'],['Quelques feuilles','coriandre']],d:['Hache l’oignon très fin et coupe les tomates en petits dés','Écrase les avocats à la fourchette avec le jus du citron vert','Ajoute le cumin, le piment, le sel et le poivre, puis l’oignon, les tomates et la coriandre','Mélange, goûte et rajoute du sel ou du citron si besoin'],tip:'Retire le jus et les graines des tomates : le guacamole reste bien épais.'},
- {t:'Fais la salade',c:'8 min',f:0,q:[['1','laitue'],['Le reste','des tomates cerises'],['L’autre moitié','du maïs'],['½','citron vert, le jus'],['3'+CS,'huile d’olive'],['1 pincée','sel']],d:['Lave et essore la salade','Coupe les tomates en deux','Mélange le jus du citron vert, l’huile et le sel au fond du saladier','Ajoute tout et mélange au dernier moment']},
- {t:'Sers',c:'2 min',att:3,f:0,q:[['1'+CS,'crème fraîche par assiette'],['Quelques feuilles','coriandre']],d:['Coupe chaque quesadilla en 3 triangles','Sers avec le guacamole, la salade, la crème et la coriandre']}]},
+ {t:'Sers',c:'2 min',att:2,f:0,q:[['1'+CS,'crème fraîche par assiette'],['Quelques feuilles','coriandre']],d:['Coupe chaque quesadilla en 3 triangles','Sers avec le guacamole, la crème et la coriandre']}]},
 
 {id:'sorrentina',cu:'Italien',name:'Gnocchi alla sorrentina',sub:'Gratinés au four, tomate et mozzarella',col:['#d9361f','#f4efe2'],
  ing:{

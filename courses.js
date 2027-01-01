@@ -4,7 +4,7 @@
 window.RAYONS = ['Fruits et légumes','Boulangerie','Boucherie et volaille','Crèmerie, œufs et fromages','Frais et charcuterie','Épicerie','Épicerie du monde','Épicerie sucrée et petit-déjeuner','Boissons','Entretien','Surgelés'];
 const FL = 'Fruits et légumes', BO = 'Boucherie et volaille', CR = 'Crèmerie, œufs et fromages', FR = 'Frais et charcuterie', EP = 'Épicerie', MO = 'Épicerie du monde', SU = 'Surgelés', BL = 'Boulangerie', SC = 'Épicerie sucrée et petit-déjeuner', BS = 'Boissons', EN = 'Entretien';
 window.COURSES = {
- quesadillas:[[FL,'Poivron rouge',1],[FL,'Laitue',1],[FL,'Tomates cerises',250,'g'],[FL,'Avocats',2],[FL,'Oignon rouge',1],[FL,'Citron vert',1],[FL,'Coriandre',1,'bouquet'],
+ quesadillas:[[FL,'Poivron rouge',1],[FL,'Tomates cerises',250,'g'],[FL,'Avocats',2],[FL,'Oignon rouge',1],[FL,'Citron vert',1],[FL,'Coriandre',1,'bouquet'],
   [BO,'Bœuf haché',500,'g'],[CR,'Cheddar râpé',200,'g'],[CR,'Crème fraîche',20,'cl'],[EP,'Maïs en boîte',1,'boîte','285 g'],[MO,'Tortillas de blé',8,'','25 cm']],
  sorrentina:[[FL,'Basilic',1,'bouquet'],[CR,'Mozzarella',2,'boule'],[CR,'Parmesan râpé',50,'g'],[FR,'Gnocchis frais',1,'kg'],[EP,'Pulpe de tomate',2,'boîte','400 g']],
  teriyaki:[[FL,'Brocoli',2,'tête'],[FL,'Oignons verts',2],[BO,'Hauts de cuisse de poulet désossés',600,'g']],
